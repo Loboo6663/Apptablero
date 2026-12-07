@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0b1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Chupitopus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a0b1c'/%3E%3Cellipse cx='32' cy='28' rx='18' ry='16' fill='%23ff6b5b'/%3E%3Cpath d='M16 38q-4 14 4 16M26 42q-2 12 4 14M38 42q2 12-4 14M48 38q4 14-4 16' stroke='%23ff6b5b' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='27' r='4' fill='%23fff'/%3E%3Ccircle cx='38' cy='27' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruidoso, de bar, colega borracho pero majo.
+   IDEA: un posavasos/tablero de bar pegajoso; cada carta es un posavasos que se gira.
+   PICTURE: el pulpo Chupi con chupitos en los tentáculos; el tablero en serpiente es la pantalla.
+   COLOUR and TYPE: granate noche #2a0b1c, coral pulpo #ff6b5b, lima #d9f24a; Lilita One + Nunito.
+   LAYOUT: una columna móvil; cabecera, jugadores, tablero, dado. */
+:root{color-scheme:dark;--bg:#2a0b1c;--bg2:#3f1129;--bg3:#561a38;--ink:#fff6ee;--mut:#d9b3c4;--coral:#ff6b5b;--lime:#d9f24a;
+--beber:#f5b72e;--yonunca:#2fb6c9;--verdad:#4fb865;--reto:#ff5d8f;--evento:#8a6cf0;--picante:#ff4a2a;--especial:#f4ead8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#4a1430 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.lil{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 28px}
+.screen{display:none}.screen.on{display:block}
+/* ---------- portada ---------- */
+.hero{text-align:center;padding:6px 0 4px}
+.hero svg{width:min(62vw,250px);height:auto;display:block;margin:0 auto -6px}
+.hero h1{font-size:clamp(44px,13vw,64px);color:var(--coral);text-shadow:0 5px 0 #7a1f2a,0 8px 18px #0008}
+.hero p{margin:6px 0 0;color:var(--mut)}
+.panel{background:var(--bg2);border-radius:22px;padding:16px;margin-top:16px;box-shadow:inset 0 1px 0 #ffffff14,0 10px 24px #0005}
+.panel h2{font-size:24px;margin-bottom:10px}
+.prow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 16px "Lilita One";color:#2a0b1c;box-shadow:inset 0 -3px 0 #0003,0 0 0 3px #ffffff22}
+.prow input{flex:1;height:44px;border-radius:12px;border:2px solid #ffffff1c;background:var(--bg3);color:var(--ink);font:800 16px Nunito;padding:0 12px}
+.x{width:44px;height:44px;border-radius:12px;background:#ffffff12;font-size:22px}
+.add{width:100%;height:46px;border-radius:12px;border:2px dashed #ffffff40;color:var(--mut);font-weight:800}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd{position:relative;overflow:hidden;border-radius:18px;padding:14px 12px 12px;text-align:left;min-height:108px;box-shadow:inset 0 -5px 0 #0003,0 6px 14px #0004;transition:transform .15s}
+.bd .lil{font-size:24px;display:block;color:#fff;text-shadow:0 2px 0 #0004}
+.bd small{display:block;font-weight:800;font-size:13px;opacity:.92;margin-top:4px;color:#fff}
+.bd i{position:absolute;right:-14px;bottom:-18px;width:76px;height:76px;border-radius:50%;background:#ffffff22}
+.bd i::after{content:"";position:absolute;left:-26px;top:-20px;width:30px;height:30px;border-radius:50%;background:#ffffff1a}
+.bd.sel{outline:4px solid var(--lime);transform:scale(1.02)}
+.b-clasico{background:linear-gradient(135deg,#ff6b5b,#ff9a4a)}
+.b-fiesta{background:linear-gradient(135deg,#1fa9bd,#4fb865)}
+.b-picante{background:linear-gradient(135deg,#c2122d,#ff6a1a)}
+.b-pareja{background:linear-gradient(135deg,#e2336f,#ff8fb1)}
+.note{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.go{display:block;width:100%;height:62px;margin-top:16px;border-radius:20px;background:var(--lime);color:#2a0b1c;font:400 28px "Lilita One";box-shadow:0 6px 0 #8fa21c,0 12px 22px #0006}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #8fa21c}
+.legal{text-align:center;font-size:13px;color:var(--mut);margin-top:16px}
+/* ---------- juego ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rnd{width:48px;height:48px;border-radius:50%;background:var(--bg3);display:grid;place-items:center;font:400 24px "Lilita One";box-shadow:inset 0 -3px 0 #0003}
+.rnd svg{width:22px;height:22px}
+.tag{flex:1;text-align:center;font:400 26px "Lilita One";padding:8px 14px;border-radius:999px;color:#fff;box-shadow:inset 0 -4px 0 #0003}
+.players{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 8px;scroll-snap-type:x mandatory}
+.pl{flex:none;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--bg2);font-weight:900;font-size:15px;opacity:.6;scroll-snap-align:center;transition:.2s}
+.pl .dot{width:28px;height:28px;font-size:14px}
+.pl.cur{opacity:1;background:var(--bg3);box-shadow:0 0 0 3px var(--lime),0 0 18px #d9f24a55}
+.board{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px;border-radius:22px;background:#1a0612;box-shadow:inset 0 0 0 3px #ffffff10,0 12px 28px #0007}
+.c{position:relative;aspect-ratio:1/.86;border-radius:10px;padding:3px 5px;color:#2a0b1c;font:400 clamp(14px,4.2vw,20px) "Lilita One";box-shadow:inset 0 -4px 0 #0002;overflow:hidden}
+.c b{position:absolute;right:5px;bottom:2px;font-weight:400;opacity:.85}
+.c span{display:block;font:900 clamp(8px,2.3vw,10px) Nunito;text-transform:uppercase;opacity:.75;line-height:1.05}
+.c.dark{color:#fff}
+.c.start,.c.goal{background:var(--especial);display:grid;place-items:center;text-align:center;font-size:clamp(11px,3.2vw,15px)}
+.c.goal{background:var(--lime)}
+.c.start .toks{top:auto;bottom:3px;left:3px;max-width:100%}
+.c.start{place-items:start center;padding-top:5px}
+.c.start span{font-size:clamp(9px,2.6vw,11px)}
+.c.goal svg{width:72%;height:auto}
+.c.hit{animation:hit .5s}
+@keyframes hit{50%{transform:scale(1.12)}}
+.toks{position:absolute;left:3px;top:15px;display:flex;flex-wrap:wrap;gap:2px;max-width:80%}
+.tok{width:clamp(14px,4.4vw,20px);height:clamp(14px,4.4vw,20px);border-radius:50%;border:2px solid #fff;box-shadow:0 2px 4px #0007;font:400 9px/1 "Lilita One";display:grid;place-items:center;color:#2a0b1c}
+.tok.cur{animation:bob .8s infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.dock{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.die{width:96px;height:96px;border-radius:24px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14px;box-shadow:0 7px 0 #c9b9a8,0 0 0 4px var(--lime),0 14px 30px #0008}
+.die i{width:16px;height:16px;border-radius:50%;background:#2a0b1c;margin:auto;visibility:hidden}
+.die i.v{visibility:visible}
+.die.roll{animation:roll .6s}
+.die:disabled{opacity:.55}
+@keyframes roll{30%{transform:rotate(-25deg) scale(.9)}70%{transform:rotate(20deg) scale(1.08)}}
+.hint{text-align:center;color:var(--mut);margin-top:12px;min-height:22px}
+/* ---------- carta ---------- */
+.ov{position:fixed;inset:0;z-index:20;background:#12030bcc;display:none;place-items:center;padding:20px;backdrop-filter:blur(3px)}
+.ov.on{display:grid}
+.card{width:min(86vw,360px);aspect-ratio:5/7;perspective:1200px;cursor:pointer}
+.flip{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d;transform:rotate(-3deg)}
+.card.f .flip{transform:rotateY(180deg) rotate(2deg)}
+.face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 20px 50px #000a;overflow:hidden}
+.front{display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
+.front h2{font-size:clamp(38px,11vw,52px);text-shadow:0 4px 0 #0003}
+.front .ring{position:absolute;inset:16px;border:4px dashed #ffffff55;border-radius:20px}
+.back{transform:rotateY(180deg);background:#fff;color:#2a0b1c;display:flex;flex-direction:column}
+.back .txt{flex:1;display:grid;place-items:center;text-align:center;padding:26px 22px 8px;font:900 clamp(20px,5.8vw,25px)/1.25 Nunito;text-wrap:balance}
+.back .foot{position:relative;height:34%;display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px 12px}
+.back .foot svg.m{position:absolute;left:4px;bottom:-8px;width:52%;height:auto}
+.back .lbl{margin-left:auto;position:relative;font:400 20px "Lilita One";color:#fff;text-shadow:0 2px 0 #0003}
+.back .foot::before{content:"";position:absolute;inset:16px 0 0;border-radius:50% 50% 0 0/40% 40% 0 0;background:var(--cc)}
+.tap{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--mut);font-weight:800}
+.sheet{width:min(94vw,520px);max-height:86vh;overflow:auto;background:var(--bg2);border-radius:24px;padding:20px;box-shadow:0 20px 50px #000a}
+.sheet h2{font-size:30px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.leg div{border-radius:14px;padding:10px 12px;font-size:14px;color:#2a0b1c;font-weight:800}
+.leg div.dark{color:#fff}
+.leg b{display:block;font:400 18px "Lilita One"}
+.sheet p{color:var(--mut)}
+.win{text-align:center}
+.win svg{width:200px;height:auto}
+.win h2{font-size:42px;color:var(--lime);justify-content:center}
+.btn2{height:52px;border-radius:16px;background:var(--bg3);font-weight:900;padding:0 18px;margin-top:10px;width:100%}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-200%);visibility:hidden;z-index:30;background:var(--lime);color:#2a0b1c;font-weight:900;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px #0007;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:380px){.leg{grid-template-columns:1fr}.die{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="gh" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a86"/><stop offset=".55" stop-color="#ff6b5b"/><stop offset="1" stop-color="#d9433f"/></radialGradient>
+  <path id="tn" d="M0 0q-6 26 6 40q8 10 0 20" stroke="url(#gh)" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <g id="shot"><path d="M-11 -16h22l-4 30h-14z" fill="#ffffffcc" stroke="#fff" stroke-width="2"/><path d="M-9 -6h18l-2.6 18h-12.8z" fill="#f5b72e"/></g>
+  <symbol id="chupi" viewBox="0 0 240 230">
+   <ellipse cx="120" cy="218" rx="80" ry="10" fill="#0005"/>
+   <use href="#tn" transform="translate(58 128) rotate(28)"/><use href="#tn" transform="translate(88 140) rotate(8)"/>
+   <use href="#tn" transform="translate(152 140) scale(-1 1) rotate(8)"/><use href="#tn" transform="translate(182 128) scale(-1 1) rotate(28)"/>
+   <path d="M60 118q-34 -6 -44 -40" stroke="url(#gh)" stroke-width="15" fill="none" stroke-linecap="round"/>
+   <path d="M180 118q34 -6 44 -40" stroke="url(#gh)" stroke-width="15" fill="none" stroke-linecap="round"/>
+   <use href="#shot" transform="translate(16 62) rotate(-12)"/><use href="#shot" transform="translate(224 62) rotate(12)"/>
+   <ellipse cx="120" cy="88" rx="70" ry="66" fill="url(#gh)"/>
+   <ellipse cx="96" cy="46" rx="20" ry="11" fill="#fff" opacity=".28" transform="rotate(-20 96 46)"/>
+   <circle cx="80" cy="64" r="6" fill="#d9433f" opacity=".6"/><circle cx="150" cy="54" r="4" fill="#d9433f" opacity=".6"/>
+   <ellipse cx="96" cy="96" rx="17" ry="19" fill="#fff"/><ellipse cx="144" cy="96" rx="17" ry="19" fill="#fff"/>
+   <path d="M79 92q17 -10 34 0" fill="#ff6b5b"/><path d="M127 92q17 -10 34 0" fill="#ff6b5b"/>
+   <circle cx="100" cy="102" r="7" fill="#2a0b1c"/><circle cx="140" cy="102" r="7" fill="#2a0b1c"/>
+   <circle cx="102" cy="99" r="2.4" fill="#fff"/><circle cx="142" cy="99" r="2.4" fill="#fff"/>
+   <ellipse cx="72" cy="120" rx="10" ry="6" fill="#ff3d6e" opacity=".55"/><ellipse cx="168" cy="120" rx="10" ry="6" fill="#ff3d6e" opacity=".55"/>
+   <path d="M104 124q16 18 32 0" fill="#7a1f2a"/><path d="M114 132q8 10 16 0z" fill="#ff8fb1"/>
+  </symbol>
+ </defs>
+</svg>
+
+<!-- ===================== PORTADA ===================== -->
+<section id="s-home" class="screen on"><div class="wrap">
+ <div class="hero">
+  <svg viewBox="0 0 240 230" role="img" aria-label="Chupi, el pulpo"><use href="#chupi"/></svg>
+  <h1>CHUPITOPUS</h1>
+  <p>El tablero de fiesta de Chupi, el pulpo con ocho brazos y cero vergüenza.</p>
+ </div>
+ <div class="panel">
+  <h2>¿Quién juega?</h2>
+  <div id="plist"></div>
+  <button class="add" id="addp">+ Añadir jugador</button>
+ </div>
+ <div class="panel">
+  <h2>Elige tablero</h2>
+  <div class="boards" id="boards"></div>
+  <p class="note" id="bnote"></p>
+ </div>
+ <button class="go" id="start">¡A JUGAR!</button>
+ <p class="legal">Solo para mayores de edad. Bebe con cabeza: un trago de agua también cuenta. Nadie está obligado a nada.</p>
+</div></section>
+
+<!-- ===================== JUEGO ===================== -->
+<section id="s-game" class="screen"><div class="wrap">
+ <div class="top">
+  <button class="rnd" id="back" aria-label="Salir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="tag" id="btag">CLÁSICO</div>
+  <button class="rnd" id="help" aria-label="Cómo se juega">?</button>
+ </div>
+ <div class="players" id="pbar"></div>
+ <div class="board" id="board"></div>
+ <div class="dock"><button class="die" id="die" aria-label="Tirar el dado"></button></div>
+ <p class="hint" id="hint"></p>
+</div></section>
+
+<!-- carta -->
+<div class="ov" id="ovCard"><div class="card" id="card"><div class="flip">
+ <div class="face front" id="cfront"><div class="ring"></div><h2 id="ctype"></h2></div>
+ <div class="face back"><div class="txt" id="ctext"></div><div class="foot"><svg class="m" viewBox="0 0 240 230"><use href="#chupi"/></svg><span class="lbl" id="clbl"></span></div></div>
+</div></div><div class="tap" id="ctap">Toca para girar la carta</div></div>
+
+<!-- ayuda / salir / victoria -->
+<div class="ov" id="ovSheet"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS=['#ff6b5b','#d9f24a','#2fb6c9','#f5b72e','#ff8fb1','#8a6cf0','#4fb865','#ff9a4a','#7fd8ff','#f4ead8'];
+
+/* ---------------- tipos de casilla ---------------- */
+const T={
+ beber:{n:'Beber',c:'var(--beber)',d:'Bebe quien diga la carta, le toque o no.'},
+ yonunca:{n:'Yo nunca',c:'var(--yonunca)',d:'Beben todos los que SÍ lo han hecho.'},
+ verdad:{n:'Verdad',c:'var(--verdad)',d:'Contesta sin mentir. Si te niegas, bebes 2.'},
+ reto:{n:'Reto',c:'var(--reto)',d:'Haz el reto. Si no lo haces, bebes 2.'},
+ evento:{n:'Evento',c:'var(--evento)',dark:1,d:'Minijuego para todos. Los que pierden, beben.'},
+ picante:{n:'Picante',c:'var(--picante)',dark:1,d:'Verdad o reto subido de tono. Rajarse = 3 tragos.'},
+ tobogan:{n:'Tobogán',s:'Atrás 3',c:'var(--especial)',d:'Te resbalas: retrocedes 3 y bebes 1.'},
+ corriente:{n:'Corriente',s:'Avanza 3',c:'var(--especial)',d:'Corriente a favor: avanzas 3 sin carta.'},
+ pulpo:{n:'¡Chupi!',c:'var(--especial)',d:'Tentáculos arriba: brindis, bebéis todos.'},
+ regla:{n:'Regla',c:'var(--especial)',d:'Inventas una regla para toda la partida.'},
+ cascada:{n:'Cascada',c:'var(--especial)',d:'Todos beben en cadena, nadie para antes que el anterior.'}
+};
+const SPECIAL={6:'tobogan',11:'corriente',16:'pulpo',21:'regla',26:'tobogan',30:'cascada',34:'corriente',38:'pulpo',43:'tobogan'};
+const LEN=48,END=LEN-1; // 0 = salida, 47 = meta
+
+/* ---------------- cartas ---------------- */
+const D={
+beber:["Bebe quien tenga el móvil con menos batería.","Bebe la persona más alta de la mesa.","Bebe quien haya llegado el último hoy.","Bebe todo el que lleve algo negro.","Bebe quien tenga el cumpleaños más cerca.","{j}, bebe y elige a alguien que beba contigo.","Bebe quien haya dormido menos esta semana.","Bebe quien esté sentado a la derecha de {j}.","Bebe todo el que tenga hermanos.","Bebe quien lleve gafas o lentillas.","Bebe quien haya mandado el último audio de más de 2 minutos.","¡Brindis! Bebéis todos.","{j} reparte 3 tragos como quiera.","Bebe quien tenga la copa más llena.","Bebe el último en tocarse la nariz. ¡Ya!","Bebe quien esté soltero o soltera.","{p} bebe 2 tragos. Porque lo dice el pulpo.","Bebe quien haya hablado con su ex este año.","Bebe quien tenga más de 1.000 fotos en el móvil.","Bebe el que tenga las uñas más largas.","{j} y {p} beben a la vez mirándose a los ojos.","Bebe quien haya ligado en esta fiesta... o lo intente esta noche.","Bebe quien tenga un tatuaje.","Bebe quien haya llorado viendo una peli este año.","Bebe quien no haya bebido todavía."],
+yonunca:["Yo nunca me he creado una cuenta falsa en redes.","Yo nunca he fingido estar enfermo para no ir a clase o al curro.","Yo nunca he stalkeado a la nueva pareja de mi ex.","Yo nunca me he dormido en el transporte y me he pasado de parada.","Yo nunca he mandado un mensaje a la persona equivocada.","Yo nunca he mentido sobre mi edad.","Yo nunca he vomitado en una fiesta.","Yo nunca he ido a una cita a ciegas.","Yo nunca me he colado en un concierto o discoteca.","Yo nunca he dicho «te quiero» sin sentirlo.","Yo nunca he leído el móvil de otra persona a escondidas.","Yo nunca he hecho ghosting.","Yo nunca he cantado en un karaoke.","Yo nunca me he enamorado de un profe.","Yo nunca he regalado algo que me habían regalado a mí.","Yo nunca he salido de casa en pijama sin darme cuenta.","Yo nunca he suspendido más de tres asignaturas a la vez.","Yo nunca me he liado con alguien de este grupo.","Yo nunca he roto algo en casa ajena y no he dicho nada.","Yo nunca he perdido el móvil de fiesta.","Yo nunca he ido al trabajo o a clase todavía de fiesta.","Yo nunca he usado una app de citas.","Yo nunca he hablado mal de alguien que está en esta mesa.","Yo nunca me he hecho un selfie en el baño de un bar.","Yo nunca he tenido un crush con el novio o novia de un amigo."],
+verdad:["¿Cuál es la mentira más gorda que le has dicho a tus padres?","¿Quién de esta mesa te cae peor cuando bebe?","¿Cuál ha sido tu peor cita?","¿Qué es lo más vergonzoso que hay en tu historial de búsqueda?","¿A quién de aquí llamarías a las 4 de la mañana?","¿Cuál es tu mayor miedo absurdo?","¿Qué es lo último que has buscado en el móvil? Enséñalo.","¿A quién de tus ex volverías a escribir?","¿Qué es lo más raro que has comido?","¿Cuál es el peor regalo que te han hecho, y quién fue?","Si tuvieras que salir con alguien de esta mesa, ¿con quién?","¿Qué es lo que nunca le contarías a tu madre?","¿Cuál ha sido tu momento más ridículo de fiesta?","¿Cuánto tiempo ha durado tu relación más corta?","¿Cuál es tu canción vergonzosa favorita?","¿Has dicho alguna vez que estabas «de camino» sin haber salido de casa?","¿Qué opinas de verdad del outfit de {p}?","¿A quién has bloqueado últimamente y por qué?","¿Cuál es tu mayor manía?","¿Qué es lo más caro que has roto?"],
+reto:["Habla como un pulpo marinero hasta tu próximo turno.","Deja que {p} te escriba un estado en WhatsApp.","Imita a alguien de la mesa hasta que adivinen quién es.","Haz 10 sentadillas con la copa en la mano sin derramar.","Llama a alguien de tu familia y dile que le quieres mucho. Sin explicar nada.","Deja que {p} te peine como quiera.","Canta el estribillo de una canción elegida por el grupo.","Enseña la última foto de tu galería.","Baila 20 segundos sin música.","Habla con acento andaluz, gallego o argentino hasta tu próximo turno. Elige {p}.","Di un piropo a cada jugador.","Bebe sin usar las manos.","Haz una declaración de amor dramática a {p}.","Deja que el grupo lea tu último chat de WhatsApp (el primero de la lista).","Ponte una prenda de {p} hasta el final de la ronda.","Cuenta un chiste. Si nadie se ríe, bebes.","Manda un audio de 5 segundos maullando al último chat que tengas.","Haz una plancha de 20 segundos.","Equilibra un vaso en la cabeza durante 10 segundos.","Habla en tercera persona hasta tu próximo turno."],
+evento:["Categorías: marcas de cerveza. Empieza {j}, a la derecha. El que se atasque, bebe.","Pulgar en la mesa: el último en poner el pulgar sobre la mesa bebe. ¡YA!","¿Quién es más probable que acabe en la cárcel? A la de tres, señalad. El más señalado bebe 2.","Silencio total 1 minuto. Quien hable o se ría, bebe.","Rimas: palabras que rimen con «botella». Empieza {j}. El que falle, bebe.","Piedra, papel o tijera: {j} contra {p}. Quien pierda, bebe 2.","Duelo de miradas entre {j} y {p}. El primero en reír o parpadear, bebe.","Categorías: cosas que encuentras en una playa. Empieza {j}.","¿Quién es más probable que se líe esta noche? Votad a la de tres.","Cadena: {j} dice una palabra, el siguiente repite y añade otra. Quien falle, bebe.","Todos de pie. El último en sentarse bebe.","El juego del 7: contad desde 1, en múltiplos de 7 o números con 7 se dice «¡Chupi!». Quien falle, bebe.","Nadie puede decir «sí» ni «no» hasta el próximo turno de {j}. Quien lo diga, bebe.","Categorías: artistas de reguetón. Empieza {j}.","{j} es el espejo: todos deben imitar sus gestos hasta su próximo turno. Quien se olvide, bebe.","Dedo en la nariz: el último en tocarse la nariz al grito de «¡Chupi!» bebe. Lo grita {j} cuando quiera."],
+picante:["Verdad: ¿cuál es el sitio más raro donde te has liado con alguien?","Reto: dale un beso en el cuello a quien elija {p}.","Verdad: ¿quién de esta mesa crees que besa mejor?","Reto: haz un baile sensual de 15 segundos a {p}.","Verdad: ¿cuál es tu fantasía menos confesable?","Reto: quítate una prenda (que no sean zapatos ni calcetines).","Verdad: ¿con cuántas personas te has liado este año?","Reto: susurra algo atrevido al oído de {p}.","Verdad: ¿te has liado con alguien cuyo nombre no recuerdas?","Reto: deja que {p} te dé un mordisquito en la oreja.","Verdad: ¿qué es lo primero en lo que te fijas de alguien?","Reto: siéntate encima de {p} hasta tu próximo turno.","Verdad: ¿cuál ha sido tu peor beso?","Reto: dale un pico a quien tengas a la izquierda.","Verdad: ¿alguna vez te han pillado en plena faena?","Reto: haz un body shot (o el chupito desde el ombligo de quien se ofrezca).","Verdad: de 1 a 10, ¿cómo de atrevido eres en la cama?","Reto: dale un masaje de hombros de 30 segundos a {p}.","Verdad: ¿has mandado alguna foto atrevida?","Reto: describe tu primera vez en tres palabras."],
+pverdad:["¿Qué fue lo primero que pensaste de mí?","¿Qué es lo que más te gusta de nosotros?","¿Cuál ha sido nuestro peor momento?","¿Qué cosa mía te pone de los nervios?","¿Cuándo supiste que te gustaba?","¿Qué te gustaría que hiciéramos más a menudo?","¿Cuál es tu recuerdo favorito conmigo?","¿Te has puesto celoso o celosa alguna vez sin decirlo?","¿Qué sitio te gustaría que visitáramos juntos?","¿Qué es lo que más te cuesta decirme?"],
+preto:["Imita a tu pareja durante 20 segundos.","Dale un beso donde tu pareja elija.","Mira a tu pareja a los ojos 30 segundos sin reír.","Dale un masaje de un minuto.","Haz un cumplido sincero y otro muy cursi.","Dibuja a tu pareja en 30 segundos.","Canta una canción que os recuerde a vosotros.","Deja que tu pareja elija tu foto de perfil hasta mañana.","Baila lento con tu pareja una canción entera.","Escríbele un poema de cuatro versos."],
+ppicante:["Quítale una prenda a tu pareja con los dientes.","Dile qué es lo que más te gusta que te haga.","Beso de 10 segundos. Cronometrado.","Véndale los ojos y dale tres besos donde quieras. Tiene que adivinar dónde.","Cuenta una fantasía que no le hayas contado nunca.","Susúrrale lo que vas a hacerle esta noche.","Dale un masaje donde te pida durante un minuto.","Bebe un trago de la boca de tu pareja.","Elige un sitio de su cuerpo y bésalo durante 5 segundos.","¿Cuál ha sido nuestra mejor noche? Contadla en voz alta."]
+};
+const SPEC_TXT={
+ tobogan:"¡Resbalón de tentáculo! {j} retrocede 3 casillas y bebe 1.",
+ corriente:"¡Corriente a favor! {j} avanza 3 casillas.",
+ pulpo:"¡TENTÁCULOS ARRIBA! Brindis: bebéis todos.",
+ regla:"{j} inventa una regla que dura hasta el final de la partida. Quien la rompa, bebe.",
+ cascada:"Cascada: empieza {j} a beber y sigue el de su derecha. Nadie puede parar hasta que pare el anterior."
+};
+
+/* ---------------- tableros ---------------- */
+const B={
+ clasico:{n:'Clásico',cls:'b-clasico',bg:'linear-gradient(135deg,#ff6b5b,#ff9a4a)',d:'Un poco de todo',mix:{beber:3,yonunca:3,verdad:2,reto:2,evento:2},deck:{}},
+ fiesta:{n:'Fiesta',cls:'b-fiesta',bg:'linear-gradient(135deg,#1fa9bd,#4fb865)',d:'Más tragos y minijuegos',mix:{beber:4,evento:3,reto:2,yonunca:2},deck:{}},
+ picante:{n:'Picante',cls:'b-picante',bg:'linear-gradient(135deg,#c2122d,#ff6a1a)',d:'Subido de tono, +18',mix:{picante:4,yonunca:2,beber:2,reto:1,verdad:1},deck:{}},
+ pareja:{n:'Pareja',cls:'b-pareja',bg:'linear-gradient(135deg,#e2336f,#ff8fb1)',d:'Para dos, con chispa',mix:{verdad:3,reto:3,picante:3,beber:1},deck:{verdad:'pverdad',reto:'preto',picante:'ppicante'},two:1}
+};
+
+/* ---------------- estado ---------------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let names=store.get('chp-names',['Ana','Pablo','Lucía','Dani']);
+let board=store.get('chp-board','clasico');
+let G=null;
+
+/* ---------------- portada ---------------- */
+function drawPlayers(){
+ $('#plist').innerHTML=names.map((n,i)=>`<div class="prow"><span class="dot" style="background:${COLORS[i%COLORS.length]}">${esc((n||'?').trim().charAt(0).toUpperCase()||'?')}</span><input id="pn${i}" data-i="${i}" value="${esc(n)}" maxlength="14" placeholder="Jugador ${i+1}" aria-label="Nombre del jugador ${i+1}"><button class="x" data-del="${i}" aria-label="Quitar jugador">×</button></div>`).join('');
+ $('#addp').style.display=names.length>=10?'none':'';
+}
+function drawBoards(){
+ $('#boards').innerHTML=Object.entries(B).map(([k,b])=>`<button class="bd ${b.cls}${k===board?' sel':''}" data-b="${k}"><i></i><span class="lil">${b.n}</span><small>${b.d}</small></button>`).join('');
+ const b=B[board];
+ $('#bnote').textContent=b.two?'Se juega con 2 personas: se usarán los dos primeros nombres.':board==='picante'?'Solo con gente de confianza y con ganas. Cualquiera puede rajarse y beber.':'Casillas con cartas de beber, yo nunca, verdad, reto y minijuegos.';
+}
+$('#plist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;names[i]=e.target.value;store.set('chp-names',names);const d=e.target.previousElementSibling;d.textContent=(e.target.value.trim().charAt(0)||'?').toUpperCase()});
+$('#plist').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;if(names.length<=2){toast('Hacen falta al menos 2 jugadores');return}names.splice(+i,1);store.set('chp-names',names);drawPlayers()});
+$('#addp').onclick=()=>{if(names.length>=10)return;names.push('');store.set('chp-names',names);drawPlayers();$('#pn'+(names.length-1)).focus()};
+$('#boards').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;board=b.dataset.b;store.set('chp-board',board);drawBoards()});
+$('#start').onclick=startGame;
+
+/* ---------------- juego ---------------- */
+function layout(bk){
+ const mix=B[bk].mix,bag=[];
+ for(const[k,w]of Object.entries(mix))for(let i=0;i<w;i++)bag.push(k);
+ const out=['start'];let pool=[];let prev='';
+ for(let i=1;i<END;i++){
+  if(SPECIAL[i]){out.push(SPECIAL[i]);prev='';continue}
+  if(!pool.length)pool=shuffle(bag);
+  let t=pool.pop();
+  if(t===prev&&pool.length){pool.unshift(t);t=pool.pop()}
+  out.push(t);prev=t;
+ }
+ out.push('goal');return out;
+}
+function startGame(){
+ let ps=names.map(n=>n.trim()).map((n,i)=>n||'Jugador '+(i+1));
+ if(B[board].two)ps=ps.slice(0,2);
+ if(ps.length<2){toast('Hacen falta al menos 2 jugadores');return}
+ G={b:board,cells:layout(board),turn:0,busy:false,decks:{},done:[],
+  players:ps.map((n,i)=>({n,c:COLORS[i%COLORS.length],pos:0,fin:false}))};
+ $('#btag').textContent=B[board].n.toUpperCase();$('#btag').style.background=B[board].bg;
+ show('s-game');drawBoard();drawBar();setDie(rnd(6)+1);hint();
+}
+function cellPos(i){const r=Math.floor(i/6),c=r%2?5-(i%6):i%6;return{row:8-r,col:c+1}}
+function drawBoard(){
+ const cur=G.players[G.turn];
+ $('#board').innerHTML=G.cells.map((t,i)=>{
+  const p=cellPos(i),st=`grid-row:${p.row};grid-column:${p.col}`;
+  const toks=G.players.map((pl,j)=>pl.pos===i?`<span class="tok${pl===cur?' cur':''}" style="background:${pl.c}">${esc(pl.n.charAt(0).toUpperCase())}</span>`:'').join('');
+  if(t==='start')return`<div class="c start" style="${st}" id="c${i}"><span>Salida</span><div class="toks">${toks}</div></div>`;
+  if(t==='goal')return`<div class="c goal" style="${st}" id="c${i}" aria-label="Meta"><svg viewBox="0 0 240 230"><use href="#chupi"/></svg><div class="toks">${toks}</div></div>`;
+  const ty=T[t];
+  return`<div class="c${ty.dark?' dark':''}" style="${st};background:${ty.c}" id="c${i}"><span>${ty.s||ty.n}</span><b>${i}</b><div class="toks">${toks}</div></div>`;
+ }).join('');
+}
+function drawBar(){
+ $('#pbar').innerHTML=G.players.map((p,i)=>`<div class="pl${i===G.turn?' cur':''}" id="pl${i}"><span class="dot" style="background:${p.c}">${esc(p.n.charAt(0).toUpperCase())}</span>${esc(p.n)}${p.fin?' · meta':''}</div>`).join('');
+ const el=$('#pl'+G.turn);if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function setDie(n){$('#die').innerHTML=Array.from({length:9},(_,i)=>`<i class="${PIPS[n].includes(i)?'v':''}"></i>`).join('')}
+function hint(t){$('#hint').textContent=t||`Turno de ${G.players[G.turn].n}: toca el dado`}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+$('#die').onclick=async()=>{
+ if(!G||G.busy)return;G.busy=true;const d=$('#die');d.disabled=true;
+ d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+ let n=1;for(let k=0;k<8;k++){n=rnd(6)+1;setDie(n);await wait(70)}
+ const p=G.players[G.turn];hint(`${p.n} saca un ${n}`);
+ await moveBy(p,n);
+ if(p.pos===END){finish(p);return}
+ const others=G.players.filter(o=>o!==p&&o.pos===p.pos&&p.pos>0);
+ if(others.length)toast(`¡Choque de tentáculos! ${others.map(o=>o.n).join(' y ')} bebe 1`);
+ await wait(250);
+ openCard(G.cells[p.pos]);
+};
+async function moveBy(p,n){
+ const dir=n<0?-1:1;
+ for(let k=0;k<Math.abs(n);k++){
+  const nx=p.pos+dir;if(nx<0||nx>END)break;
+  p.pos=nx;drawBoard();const c=$('#c'+p.pos);if(c)c.classList.add('hit');
+  await wait(190);if(p.pos===END)break;
+ }
+}
+function fill(s){
+ const p=G.players[G.turn],o=G.players.filter(x=>x!==p);
+ return s.replace(/\{j\}/g,p.n).replace(/\{p\}/g,()=>o.length?o[rnd(o.length)].n:p.n);
+}
+function draw(t){
+ const key=SPEC_TXT[t]?null:(B[G.b].deck[t]||t);
+ if(!key)return SPEC_TXT[t];
+ if(!G.decks[key]||!G.decks[key].length)G.decks[key]=shuffle(D[key]);
+ return G.decks[key].pop();
+}
+let cardType=null;
+function openCard(t){
+ cardType=t;const ty=T[t];
+ $('#cfront').style.background=ty.c;$('#cfront').style.color=ty.dark?'#fff':'#2a0b1c';
+ $('#ctype').textContent=ty.n.toUpperCase();
+ $('#ctext').textContent=fill(draw(t));
+ $('#clbl').textContent=ty.n;$('#card').style.setProperty('--cc',ty.c);
+ $('#card').classList.remove('f');$('#ctap').textContent='Toca para girar la carta';
+ $('#ovCard').classList.add('on');
+}
+$('#ovCard').onclick=async()=>{
+ const c=$('#card');
+ if(!c.classList.contains('f')){c.classList.add('f');$('#ctap').textContent='Toca para continuar';return}
+ $('#ovCard').classList.remove('on');
+ const p=G.players[G.turn];
+ if(cardType==='tobogan')await moveBy(p,-3);
+ if(cardType==='corriente'){await moveBy(p,3);if(p.pos===END){finish(p);return}}
+ nextTurn();
+};
+function nextTurn(){
+ const n=G.players.length;
+ for(let k=1;k<=n;k++){const i=(G.turn+k)%n;if(!G.players[i].fin){G.turn=i;break}}
+ G.busy=false;$('#die').disabled=false;drawBoard();drawBar();hint();
+}
+function finish(p){
+ p.fin=true;G.done.push(p);
+ const left=G.players.filter(x=>!x.fin);
+ const first=G.done.length===1;
+ sheet(`<div class="win"><svg viewBox="0 0 240 230"><use href="#chupi"/></svg>
+  <h2>${first?'¡GANA '+esc(p.n.toUpperCase())+'!':esc(p.n)+' llega a la meta'}</h2>
+  <p>${first?'Reparte 5 tragos entre quien quieras. Y el pulpo invita: todos los demás beben 1.':'Puesto '+G.done.length+'. Reparte 2 tragos.'}</p>
+  ${left.length>1?'<button class="go" data-a="cont">SEGUIR JUGANDO</button>':`<p>${left.length?esc(left[0].n)+' es el último pulpo en pie: se termina su copa.':''}</p>`}
+  <button class="btn2" data-a="again">Nueva partida</button><button class="btn2" data-a="home">Cambiar jugadores o tablero</button></div>`);
+}
+/* ---------------- hojas ---------------- */
+function sheet(h){$('#sheet').innerHTML=h;$('#ovSheet').classList.add('on')}
+function closeSheet(){$('#ovSheet').classList.remove('on')}
+$('#ovSheet').onclick=e=>{
+ if(e.target.id==='ovSheet'){if(!G||!G.done.length||G.busy===false)closeSheet();return}
+ const a=e.target.closest('[data-a]');if(!a)return;const v=a.dataset.a;
+ if(v==='close')closeSheet();
+ if(v==='cont'){closeSheet();nextTurn()}
+ if(v==='again'){closeSheet();startGame()}
+ if(v==='home'||v==='exit'){closeSheet();G=null;show('s-home')}
+};
+$('#help').onclick=()=>{
+ const used=[...new Set(G.cells.filter(t=>T[t]))];
+ sheet(`<h2>Cómo se juega <button class="rnd" data-a="close" aria-label="Cerrar">×</button></h2>
+ <p>Tira el dado por turnos, avanza por el tablero en zigzag y cumple la carta de la casilla. Quien llegue primero a Chupi, gana. Si caes donde hay alguien, ese alguien bebe 1.</p>
+ <div class="leg">${used.map(t=>`<div class="${T[t].dark?'dark':''}" style="background:${T[t].c}"><b>${T[t].n}</b>${T[t].d}</div>`).join('')}</div>
+ <p>Rajarse siempre está permitido: se paga en tragos. Agua, refresco o sin alcohol valen igual.</p>`);
+};
+$('#back').onclick=()=>sheet(`<h2>¿Salir de la partida?</h2><p>Se perderá el progreso de esta partida.</p><button class="go" data-a="exit">SALIR</button><button class="btn2" data-a="close">Seguir jugando</button>`);
+
+/* ---------------- util ---------------- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+document.addEventListener('keydown',e=>{if(e.key===' '&&$('#s-game').classList.contains('on')){e.preventDefault();if($('#ovCard').classList.contains('on'))$('#ovCard').click();else if(!$('#ovSheet').classList.contains('on'))$('#die').click()}});
+
+drawPlayers();drawBoards();
+}
+</script>
+</body>
+</html>
