@@ -66,24 +66,42 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .pl{flex:none;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--bg2);font-weight:900;font-size:15px;opacity:.6;scroll-snap-align:center;transition:.2s}
 .pl .dot{width:28px;height:28px;font-size:14px}
 .pl.cur{opacity:1;background:var(--bg3);box-shadow:0 0 0 3px var(--lime),0 0 18px #d9f24a55}
-.board{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:8px;border-radius:22px;background:#1a0612;box-shadow:inset 0 0 0 3px #ffffff10,0 12px 28px #0007}
-.c{position:relative;aspect-ratio:1/.86;border-radius:10px;padding:3px 5px;color:#2a0b1c;font:400 clamp(14px,4.2vw,20px) "Lilita One";box-shadow:inset 0 -4px 0 #0002;overflow:hidden}
-.c b{position:absolute;right:5px;bottom:2px;font-weight:400;opacity:.85}
-.c span{display:block;font:900 clamp(8px,2.3vw,10px) Nunito;text-transform:uppercase;opacity:.75;line-height:1.05}
-.c.dark{color:#fff}
-.c.start,.c.goal{background:var(--especial);display:grid;place-items:center;text-align:center;font-size:clamp(11px,3.2vw,15px)}
-.c.goal{background:var(--lime)}
-.c.start .toks{top:auto;bottom:3px;left:3px;max-width:100%}
-.c.start{place-items:start center;padding-top:5px}
-.c.start span{font-size:clamp(9px,2.6vw,11px)}
-.c.goal svg{width:72%;height:auto}
-.c.hit{animation:hit .5s}
-@keyframes hit{50%{transform:scale(1.12)}}
-.toks{position:absolute;left:3px;top:15px;display:flex;flex-wrap:wrap;gap:2px;max-width:80%}
-.tok{width:clamp(14px,4.4vw,20px);height:clamp(14px,4.4vw,20px);border-radius:50%;border:2px solid #fff;box-shadow:0 2px 4px #0007;font:400 9px/1 "Lilita One";display:grid;place-items:center;color:#2a0b1c}
-.tok.cur{animation:bob .8s infinite alternate}
-@keyframes bob{to{transform:translateY(-3px)}}
-.dock{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.board{position:relative;padding:12px 8px 14px;border-radius:28px;overflow:hidden;isolation:isolate;
+background:radial-gradient(70% 45% at 50% -5%,#5fd3df55,transparent 70%),linear-gradient(180deg,#127084 0%,#0c4560 45%,#0a2a45 80%,#2a1a2e 100%);
+box-shadow:inset 0 0 0 4px #ff6b5b,inset 0 0 0 9px #2a0b1c,inset 0 0 0 11px #ffffff18,0 16px 34px #0009}
+.board>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.deco{z-index:-2}.road{z-index:-1}
+.bub{fill:none;stroke:#bff3ff;stroke-width:1.5;opacity:0;animation:rise 7s linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.55}100%{opacity:0;transform:translateY(-140px)}}
+.ray{fill:#d8fbff;opacity:.06}
+#grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:6px;column-gap:3px;padding:6px 4px}
+.c{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.tile{position:relative;width:82%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#2a0b1c;
+background:radial-gradient(circle at 34% 26%,#ffffffb0 0 7%,#ffffff00 32%),radial-gradient(circle at 50% 120%,#0000004d,#0000 60%),var(--t);
+box-shadow:inset 0 0 0 3px #ffffff66,inset 0 -5px 0 #00000030,0 4px 0 #00000055,0 8px 12px #0006;transition:transform .2s}
+.tile.dark{color:#fff}
+.tile svg{width:50%;height:50%;filter:drop-shadow(0 1.5px 0 #0003)}
+.num{position:absolute;right:-1px;bottom:-3px;min-width:21px;height:18px;padding:0 4px;border-radius:9px;background:#2a0b1c;color:#fff;font:400 11px/18px "Lilita One";text-align:center;box-shadow:0 0 0 2px #ffffff55;z-index:1}
+.c.start .tile{--t:#f4ead8;border-radius:16px;width:96%;font:400 clamp(10px,2.9vw,13px) "Lilita One";color:#2a0b1c}
+.c.goal .tile{--t:var(--lime);width:118%;box-shadow:inset 0 0 0 3px #ffffff88,0 0 0 4px #2a0b1c,0 0 22px 6px #d9f24a88;animation:glow 1.6s ease-in-out infinite alternate}
+.c.goal .tile svg{width:86%;height:86%;margin-top:6%}
+.c.goal .meta{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#2a0b1c;color:var(--lime);font:400 11px/1 "Lilita One";padding:3px 7px;border-radius:8px;z-index:1}
+@keyframes glow{to{box-shadow:inset 0 0 0 3px #ffffff88,0 0 0 4px #2a0b1c,0 0 30px 12px #d9f24aaa}}
+.c.hit .tile{animation:hit .45s}
+@keyframes hit{50%{transform:scale(1.2) translateY(-4px)}}
+.toks{position:absolute;top:-9px;left:50%;transform:translateX(-50%);display:flex;z-index:2}
+.tok{flex:none;width:clamp(18px,5.4vw,24px);height:clamp(18px,5.4vw,24px);border-radius:50% 50% 50% 50%/45% 45% 55% 55%;border:2.5px solid #fff;margin-left:-8px;
+background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc);box-shadow:0 3px 0 #0005,0 5px 8px #0007;font:400 clamp(9px,2.6vw,11px)/1 "Lilita One";display:grid;place-items:center;color:#2a0b1c}
+.tok:first-child{margin-left:0}
+.tok.cur{z-index:2;animation:bob .7s infinite alternate;box-shadow:0 0 0 3px var(--lime),0 6px 10px #0008}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--bg2);font-size:13px;font-weight:800}
+.legend i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:#2a0b1c}
+.legend i.dark{color:#fff}.legend svg{width:14px;height:14px}
+.front svg.big{width:38%;height:auto;margin-bottom:8px;filter:drop-shadow(0 4px 0 #0003)}
+.front .in{display:grid;justify-items:center}
+@keyframes bob{to{transform:translateY(-4px)}}
+.dock{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
 .die{width:96px;height:96px;border-radius:24px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14px;box-shadow:0 7px 0 #c9b9a8,0 0 0 4px var(--lime),0 14px 30px #0008}
 .die i{width:16px;height:16px;border-radius:50%;background:#2a0b1c;margin:auto;visibility:hidden}
 .die i.v{visibility:visible}
@@ -148,6 +166,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
    <ellipse cx="72" cy="120" rx="10" ry="6" fill="#ff3d6e" opacity=".55"/><ellipse cx="168" cy="120" rx="10" ry="6" fill="#ff3d6e" opacity=".55"/>
    <path d="M104 124q16 18 32 0" fill="#7a1f2a"/><path d="M114 132q8 10 16 0z" fill="#ff8fb1"/>
   </symbol>
+  <symbol id="i-beber" viewBox="0 0 24 24"><path d="M5 4h11v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M16 8h2a2.5 2.5 0 0 1 0 5h-2" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M4 5q2-3 4-1q2-3 5-1q3-2 4 1" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-yonunca" viewBox="0 0 24 24"><g fill="currentColor"><rect x="5.5" y="10" width="13" height="11" rx="5"/><rect x="6" y="4" width="3" height="9" rx="1.5"/><rect x="9.5" y="2" width="3" height="10" rx="1.5"/><rect x="13" y="3" width="3" height="9" rx="1.5"/><rect x="16.3" y="6" width="3" height="8" rx="1.5"/></g></symbol>
+  <symbol id="i-verdad" viewBox="0 0 24 24"><path d="M3 5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M9.5 7.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7" stroke="var(--t,#fff)" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="12" cy="14.3" r="1.3" fill="var(--t,#fff)"/></symbol>
+  <symbol id="i-reto" viewBox="0 0 24 24"><path d="M14 1L4 14h6l-2 9 11-14h-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-evento" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.5 7 .9-5.1 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L1.9 8.9l7-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-picante" viewBox="0 0 24 24"><path d="M15 7c4 0 6 4 4 8s-9 8-15 7c5-2 6-5 7-9s1-6 4-6z" fill="currentColor"/><path d="M15 7c0-2 1-4 4-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-tobogan" viewBox="0 0 24 24"><path d="M20 18a8 8 0 0 0-8-8H6" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M9 4L3 10l6 6" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-corriente" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6"/><path d="M12 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-pulpo" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="9" rx="8" ry="7"/><path d="M5 13q-2 6 1 8M9.5 14q-1 5 1 7M14.5 14q1 5-1 7M19 13q2 6-1 8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><circle cx="9" cy="9" r="2" fill="var(--t,#fff)"/><circle cx="15" cy="9" r="2" fill="var(--t,#fff)"/></symbol>
+  <symbol id="i-regla" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="currentColor"/><path d="M8 8h8M8 12h8M8 16h5" stroke="var(--t,#fff)" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cascada" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M6 2q-2 4 0 8t0 8"/><path d="M12 2q-2 4 0 8t0 8"/><path d="M18 2q-2 4 0 8t0 8"/></g><path d="M3 21h18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
  </defs>
 </svg>
 
@@ -180,14 +209,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
   <button class="rnd" id="help" aria-label="Cómo se juega">?</button>
  </div>
  <div class="players" id="pbar"></div>
- <div class="board" id="board"></div>
+ <div class="board" id="board"><svg class="deco" id="deco" aria-hidden="true"></svg><svg class="road" id="road" aria-hidden="true"></svg><div id="grid"></div></div>
  <div class="dock"><button class="die" id="die" aria-label="Tirar el dado"></button></div>
  <p class="hint" id="hint"></p>
+ <div class="legend" id="legend"></div>
 </div></section>
 
 <!-- carta -->
 <div class="ov" id="ovCard"><div class="card" id="card"><div class="flip">
- <div class="face front" id="cfront"><div class="ring"></div><h2 id="ctype"></h2></div>
+ <div class="face front" id="cfront"><div class="ring"></div><div class="in"><svg class="big" viewBox="0 0 24 24"><use id="cicon" href="#i-beber"/></svg><h2 id="ctype"></h2></div></div>
  <div class="face back"><div class="txt" id="ctext"></div><div class="foot"><svg class="m" viewBox="0 0 240 230"><use href="#chupi"/></svg><span class="lbl" id="clbl"></span></div></div>
 </div></div><div class="tap" id="ctap">Toca para girar la carta</div></div>
 
@@ -291,20 +321,44 @@ function startGame(){
  G={b:board,cells:layout(board),turn:0,busy:false,decks:{},done:[],
   players:ps.map((n,i)=>({n,c:COLORS[i%COLORS.length],pos:0,fin:false}))};
  $('#btag').textContent=B[board].n.toUpperCase();$('#btag').style.background=B[board].bg;
- show('s-game');drawBoard();drawBar();setDie(rnd(6)+1);hint();
+ show('s-game');drawBoard();drawLegend();drawBar();requestAnimationFrame(drawScene);setDie(rnd(6)+1);hint();
 }
 function cellPos(i){const r=Math.floor(i/6),c=r%2?5-(i%6):i%6;return{row:8-r,col:c+1}}
+const ico=(t,cls='')=>`<svg${cls} viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${t}"/></svg>`;
 function drawBoard(){
  const cur=G.players[G.turn];
- $('#board').innerHTML=G.cells.map((t,i)=>{
+ $('#grid').innerHTML=G.cells.map((t,i)=>{
   const p=cellPos(i),st=`grid-row:${p.row};grid-column:${p.col}`;
-  const toks=G.players.map((pl,j)=>pl.pos===i?`<span class="tok${pl===cur?' cur':''}" style="background:${pl.c}">${esc(pl.n.charAt(0).toUpperCase())}</span>`:'').join('');
-  if(t==='start')return`<div class="c start" style="${st}" id="c${i}"><span>Salida</span><div class="toks">${toks}</div></div>`;
-  if(t==='goal')return`<div class="c goal" style="${st}" id="c${i}" aria-label="Meta"><svg viewBox="0 0 240 230"><use href="#chupi"/></svg><div class="toks">${toks}</div></div>`;
+  const toks=G.players.filter(pl=>pl.pos===i).sort((a,b)=>(a===cur)-(b===cur)).map(pl=>`<span class="tok${pl===cur?' cur':''}" style="--pc:${pl.c}">${esc(pl.n.charAt(0).toUpperCase())}</span>`).join('');
+  const tk=toks?`<div class="toks">${toks}</div>`:'';
+  if(t==='start')return`<div class="c start" style="${st}" id="c${i}"><div class="tile">SALIDA</div>${tk}</div>`;
+  if(t==='goal')return`<div class="c goal" style="${st}" id="c${i}" aria-label="Meta"><div class="tile"><svg viewBox="0 0 240 230"><use href="#chupi"/></svg></div><span class="meta">META</span>${tk}</div>`;
   const ty=T[t];
-  return`<div class="c${ty.dark?' dark':''}" style="${st};background:${ty.c}" id="c${i}"><span>${ty.s||ty.n}</span><b>${i}</b><div class="toks">${toks}</div></div>`;
+  return`<div class="c" style="${st}" id="c${i}" title="${ty.n}"><div class="tile${ty.dark?' dark':''}" style="--t:${ty.c}">${ico(t)}</div><span class="num">${i}</span>${tk}</div>`;
  }).join('');
 }
+function drawLegend(){
+ const used=[...new Set(G.cells.filter(t=>T[t]))];
+ $('#legend').innerHTML=used.map(t=>`<span><i class="${T[t].dark?'dark':''}" style="--t:${T[t].c}">${ico(t)}</i>${T[t].n}</span>`).join('');
+}
+function drawScene(){
+ const bd=$('#board'),W=bd.clientWidth,H=bd.clientHeight;if(!W||!G)return;
+ const r0=bd.getBoundingClientRect(),pts=[];
+ for(let i=0;i<LEN;i++){const c=$('#c'+i);if(!c)return;const r=c.getBoundingClientRect();pts.push([r.left-r0.left+r.width/2,r.top-r0.top+r.height/2])}
+ const cw=$('#c1').getBoundingClientRect().width;
+ const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+ $('#road').setAttribute('viewBox',`0 0 ${W} ${H}`);
+ $('#road').innerHTML=`<path d="${d}" fill="none" stroke="#06202f" stroke-opacity=".55" stroke-width="${cw*.5+6}" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="#f4ead8" stroke-opacity=".3" stroke-width="${cw*.5}" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="0 11" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const weed=(x,h,f)=>`<path d="M${x} ${H}q${-12*f} ${-h*.3} 0 ${-h*.5}t0 ${-h*.5}" stroke="#2f9e6b" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`;
+ let bubs='';for(let k=0;k<14;k++){const x=(k*73%97)/97*W,y=H*(.35+(k*37%60)/100),r=2+k%4;bubs+=`<circle class="bub" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" style="animation-delay:${(k*0.53)%7}s;animation-duration:${6+k%4}s"/>`}
+ $('#deco').setAttribute('viewBox',`0 0 ${W} ${H}`);
+ $('#deco').innerHTML=`<polygon class="ray" points="${W*.15},0 ${W*.3},0 ${W*.12},${H*.7} ${-W*.05},${H*.7}"/><polygon class="ray" points="${W*.5},0 ${W*.6},0 ${W*.55},${H*.6} ${W*.38},${H*.6}"/><polygon class="ray" points="${W*.8},0 ${W*.95},0 ${W*1.05},${H*.65} ${W*.85},${H*.65}"/>
+ <path d="M0 ${H-18}q${W*.25} -16 ${W*.5} -4t${W*.5} -6V${H}H0z" fill="#e8c98a" opacity=".22"/>
+ ${weed(W*.03,90,1)}${weed(W*.07,60,-1)}${weed(W*.95,100,-1)}${weed(W*.91,64,1)}${bubs}`;
+}
+const sceneRO=new ResizeObserver(()=>drawScene());sceneRO.observe(document.getElementById('board'));
 function drawBar(){
  $('#pbar').innerHTML=G.players.map((p,i)=>`<div class="pl${i===G.turn?' cur':''}" id="pl${i}"><span class="dot" style="background:${p.c}">${esc(p.n.charAt(0).toUpperCase())}</span>${esc(p.n)}${p.fin?' · meta':''}</div>`).join('');
  const el=$('#pl'+G.turn);if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
@@ -348,7 +402,7 @@ let cardType=null;
 function openCard(t){
  cardType=t;const ty=T[t];
  $('#cfront').style.background=ty.c;$('#cfront').style.color=ty.dark?'#fff':'#2a0b1c';
- $('#ctype').textContent=ty.n.toUpperCase();
+ $('#ctype').textContent=ty.n.toUpperCase();$('#cicon').setAttribute('href','#i-'+t);$('#cfront').style.setProperty('--t',ty.c);
  $('#ctext').textContent=fill(draw(t));
  $('#clbl').textContent=ty.n;$('#card').style.setProperty('--cc',ty.c);
  $('#card').classList.remove('f');$('#ctap').textContent='Toca para girar la carta';
