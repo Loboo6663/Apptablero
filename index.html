@@ -20,7 +20,7 @@
    COLOUR and TYPE: granate noche #2a0b1c, coral pulpo #ff6b5b, lima #d9f24a; Lilita One + Nunito.
    LAYOUT: una columna móvil; cabecera, jugadores, tablero, dado. */
 :root{color-scheme:dark;--bg:#2a0b1c;--bg2:#3f1129;--bg3:#561a38;--ink:#fff6ee;--mut:#d9b3c4;--coral:#ff6b5b;--lime:#d9f24a;
---beber:#f5b72e;--yonunca:#2fb6c9;--verdad:#4fb865;--reto:#ff5d8f;--evento:#8a6cf0;--picante:#ff4a2a;--especial:#f4ead8}
+--beber:#f5b72e;--yonunca:#2fb6c9;--verdad:#4fb865;--reto:#ff5d8f;--evento:#8a6cf0;--mimica:#ff9a3c;--adivina:#3c7bf0;--duelo:#e8413b;--especial:#f4ead8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#4a1430 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;
@@ -51,8 +51,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .bd.sel{outline:4px solid var(--lime);transform:scale(1.02)}
 .b-clasico{background:linear-gradient(135deg,#ff6b5b,#ff9a4a)}
 .b-fiesta{background:linear-gradient(135deg,#1fa9bd,#4fb865)}
-.b-picante{background:linear-gradient(135deg,#c2122d,#ff6a1a)}
-.b-pareja{background:linear-gradient(135deg,#e2336f,#ff8fb1)}
+.b-juegos{background:linear-gradient(135deg,#f0631f,#ff9a3c)}
+.b-locura{background:linear-gradient(135deg,#3c7bf0,#8a6cf0)}
 .note{font-size:13px;color:var(--mut);margin:10px 2px 0}
 .go{display:block;width:100%;height:62px;margin-top:16px;border-radius:20px;background:var(--lime);color:#2a0b1c;font:400 28px "Lilita One";box-shadow:0 6px 0 #8fa21c,0 12px 22px #0006}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #8fa21c}
@@ -125,6 +125,26 @@ background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc
 .back .foot svg.m{position:absolute;left:4px;bottom:-8px;width:52%;height:auto}
 .back .lbl{margin-left:auto;position:relative;font:400 20px "Lilita One";color:#fff;text-shadow:0 2px 0 #0003}
 .back .foot::before{content:"";position:absolute;inset:16px 0 0;border-radius:50% 50% 0 0/40% 40% 0 0;background:var(--cc)}
+.back.ix .txt{font-size:clamp(17px,4.8vw,21px);padding:22px 18px 6px}
+.back.ix .foot{height:19%}
+.back .foot{pointer-events:none}
+.back.ix .foot svg.m{width:30%}
+.cx{position:relative;z-index:2}
+.txt .word{display:block;margin-top:6px;font:400 clamp(30px,9vw,42px)/1.05 "Lilita One"}
+.txt .clock{display:block;font:400 clamp(64px,20vw,88px)/1 "Lilita One"}
+.txt .clock.low{color:#e8413b}
+.txt small{display:block;font-size:15px;font-weight:800;opacity:.7;margin-top:6px}
+.cx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 10px}
+.cx:empty{display:none}
+.cx button{min-height:46px;padding:0 16px;border-radius:14px;background:#2a0b1c;color:#fff;font:400 18px "Lilita One";box-shadow:inset 0 -3px 0 #0004}
+.cx button.ok{background:#3f9e55}.cx button.ko{background:#e8413b}.cx button.alt{background:#efe6da;color:#2a0b1c}
+.cx input{width:100%;height:46px;border-radius:12px;border:2px solid #2a0b1c33;padding:0 12px;font:800 16px Nunito;color:#2a0b1c;background:#fff}
+.rules{display:flex;gap:6px;overflow-x:auto;padding:0 2px 10px}
+.rules:empty{display:none}
+.rules span{flex:none;display:flex;align-items:center;gap:6px;background:var(--especial);color:#2a0b1c;border-radius:999px;padding:3px 3px 3px 10px;font-size:13px;font-weight:800;max-width:82vw}
+.rules svg{flex:none;width:14px;height:14px}
+.rules em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rules button{flex:none;width:34px;height:34px;border-radius:50%;background:#2a0b1c1f;font-size:18px}
 .tap{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--mut);font-weight:800}
 .sheet{width:min(94vw,520px);max-height:86vh;overflow:auto;background:var(--bg2);border-radius:24px;padding:20px;box-shadow:0 20px 50px #000a}
 .sheet h2{font-size:30px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
@@ -171,7 +191,9 @@ background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc
   <symbol id="i-verdad" viewBox="0 0 24 24"><path d="M3 5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M9.5 7.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7" stroke="var(--t,#fff)" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="12" cy="14.3" r="1.3" fill="var(--t,#fff)"/></symbol>
   <symbol id="i-reto" viewBox="0 0 24 24"><path d="M14 1L4 14h6l-2 9 11-14h-6.5z" fill="currentColor"/></symbol>
   <symbol id="i-evento" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.5 7 .9-5.1 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L1.9 8.9l7-.9z" fill="currentColor"/></symbol>
-  <symbol id="i-picante" viewBox="0 0 24 24"><path d="M15 7c4 0 6 4 4 8s-9 8-15 7c5-2 6-5 7-9s1-6 4-6z" fill="currentColor"/><path d="M15 7c0-2 1-4 4-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-mimica" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="3" fill="currentColor"/><path d="M12 9v7M12 16l-4 6M12 16l4 6M12 10.5L5 6M12 10.5l7-4.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-adivina" viewBox="0 0 24 24"><path d="M12 1.5a7 7 0 0 0-4.2 12.6V17h8.4v-2.9A7 7 0 0 0 12 1.5z" fill="currentColor"/><rect x="8.3" y="18.6" width="7.4" height="3" rx="1.5" fill="currentColor"/><path d="M10 7.5a2.5 2.5 0 0 1 2-1.5" stroke="var(--t,#fff)" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-duelo" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"><path d="M3 3l13.5 13.5M21 3L7.5 16.5M13.5 19.5l6-6M10.5 19.5l-6-6"/></g><circle cx="19.8" cy="19.8" r="2" fill="currentColor"/><circle cx="4.2" cy="19.8" r="2" fill="currentColor"/></symbol>
   <symbol id="i-tobogan" viewBox="0 0 24 24"><path d="M20 18a8 8 0 0 0-8-8H6" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M9 4L3 10l6 6" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-corriente" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6"/><path d="M12 6l6 6-6 6"/></g></symbol>
   <symbol id="i-pulpo" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="9" rx="8" ry="7"/><path d="M5 13q-2 6 1 8M9.5 14q-1 5 1 7M14.5 14q1 5-1 7M19 13q2 6-1 8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><circle cx="9" cy="9" r="2" fill="var(--t,#fff)"/><circle cx="15" cy="9" r="2" fill="var(--t,#fff)"/></symbol>
@@ -209,6 +231,7 @@ background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc
   <button class="rnd" id="help" aria-label="Cómo se juega">?</button>
  </div>
  <div class="players" id="pbar"></div>
+ <div class="rules" id="rules" aria-label="Reglas en juego"></div>
  <div class="board" id="board"><svg class="deco" id="deco" aria-hidden="true"></svg><svg class="road" id="road" aria-hidden="true"></svg><div id="grid"></div></div>
  <div class="dock"><button class="die" id="die" aria-label="Tirar el dado"></button></div>
  <p class="hint" id="hint"></p>
@@ -218,7 +241,7 @@ background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc
 <!-- carta -->
 <div class="ov" id="ovCard"><div class="card" id="card"><div class="flip">
  <div class="face front" id="cfront"><div class="ring"></div><div class="in"><svg class="big" viewBox="0 0 24 24"><use id="cicon" href="#i-beber"/></svg><h2 id="ctype"></h2></div></div>
- <div class="face back"><div class="txt" id="ctext"></div><div class="foot"><svg class="m" viewBox="0 0 240 230"><use href="#chupi"/></svg><span class="lbl" id="clbl"></span></div></div>
+ <div class="face back" id="cback"><div class="txt" id="ctext"></div><div class="cx" id="cx"></div><div class="foot"><svg class="m" viewBox="0 0 240 230"><use href="#chupi"/></svg><span class="lbl" id="clbl"></span></div></div>
 </div></div><div class="tap" id="ctap">Toca para girar la carta</div></div>
 
 <!-- ayuda / salir / victoria -->
@@ -240,48 +263,51 @@ const T={
  verdad:{n:'Verdad',c:'var(--verdad)',d:'Contesta sin mentir. Si te niegas, bebes 2.'},
  reto:{n:'Reto',c:'var(--reto)',d:'Haz el reto. Si no lo haces, bebes 2.'},
  evento:{n:'Evento',c:'var(--evento)',dark:1,d:'Minijuego para todos. Los que pierden, beben.'},
- picante:{n:'Picante',c:'var(--picante)',dark:1,d:'Verdad o reto subido de tono. Rajarse = 3 tragos.'},
+ mimica:{n:'Mímica',c:'var(--mimica)',d:'Representa una palabra sin hablar. 45 segundos para que la adivinen.'},
+ adivina:{n:'Adivina',c:'var(--adivina)',dark:1,d:'Describe una palabra sin decirla o tararea una canción.'},
+ duelo:{n:'Duelo',c:'var(--duelo)',dark:1,d:'Tú contra otro jugador. Quien pierda, bebe 2.'},
  tobogan:{n:'Tobogán',s:'Atrás 3',c:'var(--especial)',d:'Te resbalas: retrocedes 3 y bebes 1.'},
  corriente:{n:'Corriente',s:'Avanza 3',c:'var(--especial)',d:'Corriente a favor: avanzas 3 sin carta.'},
  pulpo:{n:'¡Chupi!',c:'var(--especial)',d:'Tentáculos arriba: brindis, bebéis todos.'},
  regla:{n:'Regla',c:'var(--especial)',d:'Inventas una regla para toda la partida.'},
  cascada:{n:'Cascada',c:'var(--especial)',d:'Todos beben en cadena, nadie para antes que el anterior.'}
 };
-const SPECIAL={6:'tobogan',11:'corriente',16:'pulpo',21:'regla',26:'tobogan',30:'cascada',34:'corriente',38:'pulpo',43:'tobogan'};
+const SPECIAL={6:'tobogan',11:'corriente',16:'pulpo',21:'regla',26:'tobogan',30:'cascada',34:'corriente',38:'pulpo',41:'regla',43:'tobogan'};
 const LEN=48,END=LEN-1; // 0 = salida, 47 = meta
 
 /* ---------------- cartas ---------------- */
 const D={
-beber:["Bebe quien tenga el móvil con menos batería.","Bebe la persona más alta de la mesa.","Bebe quien haya llegado el último hoy.","Bebe todo el que lleve algo negro.","Bebe quien tenga el cumpleaños más cerca.","{j}, bebe y elige a alguien que beba contigo.","Bebe quien haya dormido menos esta semana.","Bebe quien esté sentado a la derecha de {j}.","Bebe todo el que tenga hermanos.","Bebe quien lleve gafas o lentillas.","Bebe quien haya mandado el último audio de más de 2 minutos.","¡Brindis! Bebéis todos.","{j} reparte 3 tragos como quiera.","Bebe quien tenga la copa más llena.","Bebe el último en tocarse la nariz. ¡Ya!","Bebe quien esté soltero o soltera.","{p} bebe 2 tragos. Porque lo dice el pulpo.","Bebe quien haya hablado con su ex este año.","Bebe quien tenga más de 1.000 fotos en el móvil.","Bebe el que tenga las uñas más largas.","{j} y {p} beben a la vez mirándose a los ojos.","Bebe quien haya ligado en esta fiesta... o lo intente esta noche.","Bebe quien tenga un tatuaje.","Bebe quien haya llorado viendo una peli este año.","Bebe quien no haya bebido todavía."],
-yonunca:["Yo nunca me he creado una cuenta falsa en redes.","Yo nunca he fingido estar enfermo para no ir a clase o al curro.","Yo nunca he stalkeado a la nueva pareja de mi ex.","Yo nunca me he dormido en el transporte y me he pasado de parada.","Yo nunca he mandado un mensaje a la persona equivocada.","Yo nunca he mentido sobre mi edad.","Yo nunca he vomitado en una fiesta.","Yo nunca he ido a una cita a ciegas.","Yo nunca me he colado en un concierto o discoteca.","Yo nunca he dicho «te quiero» sin sentirlo.","Yo nunca he leído el móvil de otra persona a escondidas.","Yo nunca he hecho ghosting.","Yo nunca he cantado en un karaoke.","Yo nunca me he enamorado de un profe.","Yo nunca he regalado algo que me habían regalado a mí.","Yo nunca he salido de casa en pijama sin darme cuenta.","Yo nunca he suspendido más de tres asignaturas a la vez.","Yo nunca me he liado con alguien de este grupo.","Yo nunca he roto algo en casa ajena y no he dicho nada.","Yo nunca he perdido el móvil de fiesta.","Yo nunca he ido al trabajo o a clase todavía de fiesta.","Yo nunca he usado una app de citas.","Yo nunca he hablado mal de alguien que está en esta mesa.","Yo nunca me he hecho un selfie en el baño de un bar.","Yo nunca he tenido un crush con el novio o novia de un amigo."],
-verdad:["¿Cuál es la mentira más gorda que le has dicho a tus padres?","¿Quién de esta mesa te cae peor cuando bebe?","¿Cuál ha sido tu peor cita?","¿Qué es lo más vergonzoso que hay en tu historial de búsqueda?","¿A quién de aquí llamarías a las 4 de la mañana?","¿Cuál es tu mayor miedo absurdo?","¿Qué es lo último que has buscado en el móvil? Enséñalo.","¿A quién de tus ex volverías a escribir?","¿Qué es lo más raro que has comido?","¿Cuál es el peor regalo que te han hecho, y quién fue?","Si tuvieras que salir con alguien de esta mesa, ¿con quién?","¿Qué es lo que nunca le contarías a tu madre?","¿Cuál ha sido tu momento más ridículo de fiesta?","¿Cuánto tiempo ha durado tu relación más corta?","¿Cuál es tu canción vergonzosa favorita?","¿Has dicho alguna vez que estabas «de camino» sin haber salido de casa?","¿Qué opinas de verdad del outfit de {p}?","¿A quién has bloqueado últimamente y por qué?","¿Cuál es tu mayor manía?","¿Qué es lo más caro que has roto?"],
-reto:["Habla como un pulpo marinero hasta tu próximo turno.","Deja que {p} te escriba un estado en WhatsApp.","Imita a alguien de la mesa hasta que adivinen quién es.","Haz 10 sentadillas con la copa en la mano sin derramar.","Llama a alguien de tu familia y dile que le quieres mucho. Sin explicar nada.","Deja que {p} te peine como quiera.","Canta el estribillo de una canción elegida por el grupo.","Enseña la última foto de tu galería.","Baila 20 segundos sin música.","Habla con acento andaluz, gallego o argentino hasta tu próximo turno. Elige {p}.","Di un piropo a cada jugador.","Bebe sin usar las manos.","Haz una declaración de amor dramática a {p}.","Deja que el grupo lea tu último chat de WhatsApp (el primero de la lista).","Ponte una prenda de {p} hasta el final de la ronda.","Cuenta un chiste. Si nadie se ríe, bebes.","Manda un audio de 5 segundos maullando al último chat que tengas.","Haz una plancha de 20 segundos.","Equilibra un vaso en la cabeza durante 10 segundos.","Habla en tercera persona hasta tu próximo turno."],
-evento:["Categorías: marcas de cerveza. Empieza {j}, a la derecha. El que se atasque, bebe.","Pulgar en la mesa: el último en poner el pulgar sobre la mesa bebe. ¡YA!","¿Quién es más probable que acabe en la cárcel? A la de tres, señalad. El más señalado bebe 2.","Silencio total 1 minuto. Quien hable o se ría, bebe.","Rimas: palabras que rimen con «botella». Empieza {j}. El que falle, bebe.","Piedra, papel o tijera: {j} contra {p}. Quien pierda, bebe 2.","Duelo de miradas entre {j} y {p}. El primero en reír o parpadear, bebe.","Categorías: cosas que encuentras en una playa. Empieza {j}.","¿Quién es más probable que se líe esta noche? Votad a la de tres.","Cadena: {j} dice una palabra, el siguiente repite y añade otra. Quien falle, bebe.","Todos de pie. El último en sentarse bebe.","El juego del 7: contad desde 1, en múltiplos de 7 o números con 7 se dice «¡Chupi!». Quien falle, bebe.","Nadie puede decir «sí» ni «no» hasta el próximo turno de {j}. Quien lo diga, bebe.","Categorías: artistas de reguetón. Empieza {j}.","{j} es el espejo: todos deben imitar sus gestos hasta su próximo turno. Quien se olvide, bebe.","Dedo en la nariz: el último en tocarse la nariz al grito de «¡Chupi!» bebe. Lo grita {j} cuando quiera."],
-picante:["Verdad: ¿cuál es el sitio más raro donde te has liado con alguien?","Reto: dale un beso en el cuello a quien elija {p}.","Verdad: ¿quién de esta mesa crees que besa mejor?","Reto: haz un baile sensual de 15 segundos a {p}.","Verdad: ¿cuál es tu fantasía menos confesable?","Reto: quítate una prenda (que no sean zapatos ni calcetines).","Verdad: ¿con cuántas personas te has liado este año?","Reto: susurra algo atrevido al oído de {p}.","Verdad: ¿te has liado con alguien cuyo nombre no recuerdas?","Reto: deja que {p} te dé un mordisquito en la oreja.","Verdad: ¿qué es lo primero en lo que te fijas de alguien?","Reto: siéntate encima de {p} hasta tu próximo turno.","Verdad: ¿cuál ha sido tu peor beso?","Reto: dale un pico a quien tengas a la izquierda.","Verdad: ¿alguna vez te han pillado en plena faena?","Reto: haz un body shot (o el chupito desde el ombligo de quien se ofrezca).","Verdad: de 1 a 10, ¿cómo de atrevido eres en la cama?","Reto: dale un masaje de hombros de 30 segundos a {p}.","Verdad: ¿has mandado alguna foto atrevida?","Reto: describe tu primera vez en tres palabras."],
-pverdad:["¿Qué fue lo primero que pensaste de mí?","¿Qué es lo que más te gusta de nosotros?","¿Cuál ha sido nuestro peor momento?","¿Qué cosa mía te pone de los nervios?","¿Cuándo supiste que te gustaba?","¿Qué te gustaría que hiciéramos más a menudo?","¿Cuál es tu recuerdo favorito conmigo?","¿Te has puesto celoso o celosa alguna vez sin decirlo?","¿Qué sitio te gustaría que visitáramos juntos?","¿Qué es lo que más te cuesta decirme?"],
-preto:["Imita a tu pareja durante 20 segundos.","Dale un beso donde tu pareja elija.","Mira a tu pareja a los ojos 30 segundos sin reír.","Dale un masaje de un minuto.","Haz un cumplido sincero y otro muy cursi.","Dibuja a tu pareja en 30 segundos.","Canta una canción que os recuerde a vosotros.","Deja que tu pareja elija tu foto de perfil hasta mañana.","Baila lento con tu pareja una canción entera.","Escríbele un poema de cuatro versos."],
-ppicante:["Quítale una prenda a tu pareja con los dientes.","Dile qué es lo que más te gusta que te haga.","Beso de 10 segundos. Cronometrado.","Véndale los ojos y dale tres besos donde quieras. Tiene que adivinar dónde.","Cuenta una fantasía que no le hayas contado nunca.","Susúrrale lo que vas a hacerle esta noche.","Dale un masaje donde te pida durante un minuto.","Bebe un trago de la boca de tu pareja.","Elige un sitio de su cuerpo y bésalo durante 5 segundos.","¿Cuál ha sido nuestra mejor noche? Contadla en voz alta."]
+beber:["Bebe quien tenga el móvil con menos batería.","Bebe la persona más alta de la mesa.","Bebe quien haya llegado el último hoy.","Bebe todo el que lleve algo negro.","Bebe quien tenga el cumpleaños más cerca.","{j}, bebe y elige a alguien que beba contigo.","Bebe quien haya dormido menos esta semana.","Bebe quien esté sentado a la derecha de {j}.","Bebe todo el que tenga hermanos.","Bebe quien lleve gafas o lentillas.","Bebe quien haya mandado el último audio de más de 2 minutos.","¡Brindis! Bebéis todos.","{j} reparte 3 tragos como quiera.","Bebe quien tenga la copa más llena.","Bebe el último en tocarse la nariz. ¡Ya!","Bebe quien tenga mascota.","{p} bebe 2 tragos. Porque lo dice el pulpo.","Bebe quien haya perdido las llaves este año.","Bebe quien tenga más de 1.000 fotos en el móvil.","Bebe el que tenga las uñas más largas.","{j} y {p} beben a la vez. El último en terminar, bebe otro.","Bebe quien lleve zapatillas blancas.","Bebe quien tenga un tatuaje.","Bebe quien haya llorado viendo una peli este año.","Bebe quien no haya bebido todavía.","Bebe quien tenga el nombre más largo.","Bebe quien haya llegado tarde a algo esta semana.","Bebe todo el que sea del mismo signo del zodiaco que {j}."],
+yonunca:["Yo nunca me he creado una cuenta falsa en redes.","Yo nunca he fingido estar enfermo para no ir a clase o al curro.","Yo nunca me he caído en público.","Yo nunca me he dormido en el transporte y me he pasado de parada.","Yo nunca he mandado un mensaje a la persona equivocada.","Yo nunca he mentido sobre mi edad.","Yo nunca he vomitado en una fiesta.","Yo nunca he olvidado el cumpleaños de un amigo.","Yo nunca me he colado en un concierto o discoteca.","Yo nunca he fingido que me gustaba un regalo.","Yo nunca he leído el móvil de otra persona a escondidas.","Yo nunca he dejado a alguien en visto a propósito.","Yo nunca he cantado en un karaoke.","Yo nunca he llamado «mamá» o «papá» a un profe.","Yo nunca he regalado algo que me habían regalado a mí.","Yo nunca he salido de casa en pijama.","Yo nunca he suspendido más de tres asignaturas a la vez.","Yo nunca he hecho trampas en un juego de mesa.","Yo nunca he roto algo en casa ajena y no he dicho nada.","Yo nunca he perdido el móvil de fiesta.","Yo nunca he ido al trabajo o a clase todavía de fiesta.","Yo nunca he estado más de media hora en el baño con el móvil.","Yo nunca he hablado mal de alguien que está en esta mesa.","Yo nunca me he hecho un selfie en el baño de un bar.","Yo nunca he cantado en la ducha a pleno pulmón.","Yo nunca he comido algo que se había caído al suelo.","Yo nunca me he quedado encerrado en un ascensor o en un baño.","Yo nunca he buscado mi nombre en Google."],
+verdad:["¿Cuál es la mentira más gorda que le has dicho a tus padres?","¿Quién de esta mesa te cae peor cuando bebe?","¿Cuál ha sido el peor viaje de tu vida?","¿Qué es lo más vergonzoso que hay en tu historial de búsqueda?","¿A quién de aquí llamarías a las 4 de la mañana?","¿Cuál es tu mayor miedo absurdo?","¿Qué es lo último que has buscado en el móvil? Enséñalo.","¿Qué es lo más tonto por lo que te has enfadado?","¿Qué es lo más raro que has comido?","¿Cuál es el peor regalo que te han hecho, y quién fue?","Si fueras a una isla desierta, ¿a quién de la mesa te llevarías?","¿Qué es lo que nunca le contarías a tu madre?","¿Cuál ha sido tu momento más ridículo de fiesta?","¿Cuál es el trabajo más raro que has tenido o te gustaría tener?","¿Cuál es tu canción vergonzosa favorita?","¿Has dicho alguna vez que estabas «de camino» sin haber salido de casa?","¿Qué opinas de verdad del outfit de {p}?","¿A quién has bloqueado últimamente y por qué?","¿Cuál es tu mayor manía?","¿Qué es lo más caro que has roto?","¿Qué serie o peli has visto más veces?","Si pudieras cambiar tu vida con alguien de la mesa un día, ¿con quién?"],
+reto:["Habla como un pulpo marinero hasta tu próximo turno.","Deja que {p} te escriba un estado en WhatsApp.","Imita a alguien de la mesa hasta que adivinen quién es.","Haz 10 sentadillas con la copa en la mano sin derramar.","Deja que {p} te peine como quiera.","Canta el estribillo de una canción elegida por el grupo.","Enseña la última foto de tu galería.","Baila 20 segundos sin música.","Habla con acento andaluz, gallego o argentino hasta tu próximo turno. Elige {p}.","Di algo bueno de cada jugador en una sola palabra.","Bebe sin usar las manos.","Haz de presentador del telediario y anuncia lo último que ha hecho {p}.","Ponte una prenda de {p} hasta el final de la ronda.","Cuenta un chiste. Si nadie se ríe, bebes.","Manda un audio de 5 segundos maullando al último chat que tengas.","Haz una plancha de 20 segundos.","Equilibra un vaso en la cabeza durante 10 segundos.","Habla en tercera persona hasta tu próximo turno.","Trabalenguas: di tres veces seguidas «Tres tristes tigres tragaban trigo en un trigal».","Narra como un comentarista de fútbol lo que hace {p} durante 20 segundos.","Haz tu mejor imitación de un famoso. Si no lo adivinan, bebes.","Di el abecedario al revés desde la J.","Pon la voz de un villano de dibujos hasta tu próximo turno.","Inventa un anuncio de 15 segundos para vender la copa de {p}."],
+evento:["Categorías: marcas de cerveza. Empieza {j}, a la derecha. El que se atasque, bebe.","Pulgar en la mesa: el último en poner el pulgar sobre la mesa bebe. ¡YA!","¿Quién es más probable que acabe en la cárcel? A la de tres, señalad. El más señalado bebe 2.","Silencio total 1 minuto. Quien hable o se ría, bebe.","Rimas: palabras que rimen con «botella». Empieza {j}. El que falle, bebe.","Categorías: cosas que encuentras en una playa. Empieza {j}.","¿Quién es más probable que se quede dormido el primero esta noche? Votad a la de tres.","Cadena: {j} dice una palabra, el siguiente la repite y añade otra. Quien falle, bebe.","Todos de pie. El último en sentarse bebe.","El juego del 7: contad desde 1; en múltiplos de 7 o números con 7 se dice «¡Chupi!». Quien falle, bebe.","Nadie puede decir «sí» ni «no» hasta el próximo turno de {j}. Quien lo diga, bebe.","Categorías: artistas de reguetón. Empieza {j}.","{j} es el espejo: todos deben imitar sus gestos hasta su próximo turno. Quien se olvide, bebe.","Dedo en la nariz: el último en tocarse la nariz al grito de «¡Chupi!» bebe. Lo grita {j} cuando quiera.","Dos verdades y una mentira: {j} cuenta tres cosas sobre sí. Quien no adivine la mentira, bebe.","Historia en cadena: {j} empieza un cuento con una frase y cada uno añade otra. Quien se quede en blanco, bebe.","Camarero: {p} sirve las bebidas de {j} hasta su próximo turno.","Mano arriba: el último en levantar la mano bebe. ¡YA!","Adivina el número: {j} piensa un número del 1 al 20. Por turnos decís uno; quien acierte reparte 3.","¿Quién es más probable que pierda el móvil esta noche? Votad a la de tres. El más señalado bebe 2.","Categorías: Pokémon. Empieza {j}.","El maestro del pulgar: hasta su próximo turno, cuando {j} ponga el pulgar en la mesa, el último en copiarle bebe.","Palabra prohibida: nadie puede decir «beber» hasta el próximo turno de {j}. Se dice «mojar el tentáculo».","Tipo test: {j} hace una pregunta de cultura general. Quien falle, bebe."],
+duelo:["{j} contra {p}: piedra, papel o tijera al mejor de tres. Quien pierda, bebe 2.","{j} contra {p}: duelo de miradas. El primero en reírse o parpadear, bebe 2.","{j} contra {p}: pulso de pulgares. Quien pierda, bebe 2.","{j} contra {p}: a la pata coja. El primero en apoyar el pie, bebe 2.","{j} contra {p}: decid por turnos países que empiecen por A. Quien se quede en blanco, bebe 2.","{j} contra {p}: el resto vota la mejor imitación de una gallina. Quien pierda, bebe 2.","{j} contra {p}: «Pablito clavó un clavito» tres veces seguidas. El primero en trabarse, bebe 2.","{j} contra {p}: cuenta atrás desde 30 de 3 en 3. El que tarde más o falle, bebe 2.","{j} contra {p}: nombrad marcas de coche por turnos. Quien repita o se atasque, bebe 2.","{j} contra {p}: {p} hace caras y {j} aguanta sin reírse 20 segundos. Si se ríe, bebe 2; si no, bebe {p}.","{j} contra {p}: baile de 10 segundos cada uno. El resto vota. Quien pierda, bebe 2.","{j} contra {p}: lanzad un tapón para que quede lo más cerca posible del borde de la mesa. El más lejano, bebe 2.","{j} contra {p}: decid por turnos canciones con la palabra «noche». Quien se atasque, bebe 2.","{j} contra {p}: el primero en decir 5 frutas que no sean manzana ni plátano gana. Quien pierda, bebe 2.","{j} contra {p}: equilibrad una cuchara o un mechero en la nariz. Quien aguante menos, bebe 2.","{j} contra {p}: palabras encadenadas (la última sílaba empieza la siguiente). Quien falle, bebe 2."],
+mimica:["Pingüino","Bombero","Cortar cebolla","Titanic","Spider-Man","Hacer surf","Dentista","Tiburón","Montar en bici","El Rey León","Harry Potter","Peluquero","Canguro","Cocinar una tortilla","Jugar a los bolos","Astronauta","Mono","Pescar","Fregar los platos","Zombi","Poner una lavadora","Elefante","Cajero de supermercado","Pirata","Esquiar","Hacer yoga","Jirafa","Cambiar un pañal","Saltar a la comba","Robot","Ir en metro en hora punta","Hacer una foto a un turista","Coger el bus que se va","Dragón","Batman","Ponerse lentillas","Tocar la batería","Paracaidista","Gallina","Lavarse los dientes"],
+describe:["Paraguas","Microondas","Playa","Cumpleaños","Pizza","Hospital","Wifi","Volcán","Gafas de sol","Aeropuerto","Fútbol","Calcetín","Selfie","Nevera","Payaso","Dinosaurio","Karaoke","Tortilla de patatas","Semáforo","Mascarilla","Guitarra","Biblioteca","Hielo","Ascensor","Pulpo","Mando de la tele","Despertador","Champú","Camping","Ballena","Resaca","Feria","Mochila","Patinete","Supermercado","Boda","Gimnasio","Arcoíris","Vampiro","Navidad"],
+cancion:["Cumpleaños feliz","La Macarena","Despacito","Aserejé","Waka Waka","Bailando","La bicicleta","Livin' la vida loca","Bohemian Rhapsody","Libre soy (Frozen)","We Will Rock You","Gasolina","Thriller","Mi gran noche","Paquito el chocolatero","Shakira: Hips Don't Lie","Highway to Hell","Los pajaritos","El himno de la Champions","La cucaracha","Dancing Queen","La gozadera","Sweet Caroline","Yellow Submarine","Hakuna Matata","Viva la vida","Sarandonga","Torero"],
+regla:["Antes de beber hay que gritar «¡Chupi!».","Solo se bebe con la mano izquierda.","Prohibido decir nombres: hay que llamar a todos «capitán».","Prohibido señalar con el dedo.","Prohibido decir «yo».","Antes de tirar el dado hay que hacer una reverencia.","Prohibido tocarse la cara.","Cada vez que alguien saque un 6, todos chocan los cinco.","Para ir al baño hay que pedir permiso a {j}.","Prohibido decir palabrotas.","Hay que leer las cartas con voz de pirata.","Quien se ría en una carta de Mímica, bebe.","Antes de hablar hay que levantar la mano.","Prohibido decir «beber»: se dice «mojar el tentáculo».","Prohibido usar el móvil, salvo el del juego.","Cada vez que alguien diga «tío» o «tía», bebe.","Hay que brindar con quien tengas a la izquierda antes de beber.","Todos deben terminar sus frases con «...en el mar».","Cada vez que salga una carta de Beber, todos hacen ruido de pulpo.","Prohibido cruzar los brazos."]
 };
 const SPEC_TXT={
  tobogan:"¡Resbalón de tentáculo! {j} retrocede 3 casillas y bebe 1.",
  corriente:"¡Corriente a favor! {j} avanza 3 casillas.",
  pulpo:"¡TENTÁCULOS ARRIBA! Brindis: bebéis todos.",
- regla:"{j} inventa una regla que dura hasta el final de la partida. Quien la rompa, bebe.",
+ regla:"",
  cascada:"Cascada: empieza {j} a beber y sigue el de su derecha. Nadie puede parar hasta que pare el anterior."
 };
 
 /* ---------------- tableros ---------------- */
 const B={
- clasico:{n:'Clásico',cls:'b-clasico',bg:'linear-gradient(135deg,#ff6b5b,#ff9a4a)',d:'Un poco de todo',mix:{beber:3,yonunca:3,verdad:2,reto:2,evento:2},deck:{}},
- fiesta:{n:'Fiesta',cls:'b-fiesta',bg:'linear-gradient(135deg,#1fa9bd,#4fb865)',d:'Más tragos y minijuegos',mix:{beber:4,evento:3,reto:2,yonunca:2},deck:{}},
- picante:{n:'Picante',cls:'b-picante',bg:'linear-gradient(135deg,#c2122d,#ff6a1a)',d:'Subido de tono, +18',mix:{picante:4,yonunca:2,beber:2,reto:1,verdad:1},deck:{}},
- pareja:{n:'Pareja',cls:'b-pareja',bg:'linear-gradient(135deg,#e2336f,#ff8fb1)',d:'Para dos, con chispa',mix:{verdad:3,reto:3,picante:3,beber:1},deck:{verdad:'pverdad',reto:'preto',picante:'ppicante'},two:1}
+ clasico:{n:'Clásico',cls:'b-clasico',bg:'linear-gradient(135deg,#ff6b5b,#ff9a4a)',d:'Un poco de todo',note:'Beber, yo nunca, verdad, reto, minijuegos, mímica y duelos.',mix:{beber:3,yonunca:2,verdad:2,reto:2,evento:2,mimica:1,duelo:1}},
+ fiesta:{n:'Fiesta',cls:'b-fiesta',bg:'linear-gradient(135deg,#1fa9bd,#4fb865)',d:'Más tragos y follón',note:'Más casillas de beber, minijuegos y duelos.',mix:{beber:3,evento:3,duelo:2,reto:2,mimica:1,adivina:1,yonunca:1}},
+ juegos:{n:'Minijuegos',cls:'b-juegos',bg:'linear-gradient(135deg,#f0631f,#ff9a3c)',d:'Mímica, adivina y duelos',note:'Casi todo son juegos: mímica con cronómetro, adivinar palabras, tararear canciones y duelos.',mix:{mimica:3,adivina:3,duelo:3,evento:3,beber:1}},
+ locura:{n:'Locura',cls:'b-locura',bg:'linear-gradient(135deg,#3c7bf0,#8a6cf0)',d:'Todo mezclado',note:'Un poco de cada tipo de casilla, sin orden ni concierto.',mix:{beber:2,yonunca:1,verdad:1,reto:1,evento:1,mimica:1,adivina:1,duelo:1}}
 };
 
 /* ---------------- estado ---------------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let names=store.get('chp-names',['Ana','Pablo','Lucía','Dani']);
-let board=store.get('chp-board','clasico');
+let board=store.get('chp-board','clasico');if(!B[board])board='clasico';
 let G=null;
 
 /* ---------------- portada ---------------- */
@@ -292,7 +318,7 @@ function drawPlayers(){
 function drawBoards(){
  $('#boards').innerHTML=Object.entries(B).map(([k,b])=>`<button class="bd ${b.cls}${k===board?' sel':''}" data-b="${k}"><i></i><span class="lil">${b.n}</span><small>${b.d}</small></button>`).join('');
  const b=B[board];
- $('#bnote').textContent=b.two?'Se juega con 2 personas: se usarán los dos primeros nombres.':board==='picante'?'Solo con gente de confianza y con ganas. Cualquiera puede rajarse y beber.':'Casillas con cartas de beber, yo nunca, verdad, reto y minijuegos.';
+ $('#bnote').textContent=b.note;
 }
 $('#plist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;names[i]=e.target.value;store.set('chp-names',names);const d=e.target.previousElementSibling;d.textContent=(e.target.value.trim().charAt(0)||'?').toUpperCase()});
 $('#plist').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;if(names.length<=2){toast('Hacen falta al menos 2 jugadores');return}names.splice(+i,1);store.set('chp-names',names);drawPlayers()});
@@ -316,12 +342,11 @@ function layout(bk){
 }
 function startGame(){
  let ps=names.map(n=>n.trim()).map((n,i)=>n||'Jugador '+(i+1));
- if(B[board].two)ps=ps.slice(0,2);
  if(ps.length<2){toast('Hacen falta al menos 2 jugadores');return}
- G={b:board,cells:layout(board),turn:0,busy:false,decks:{},done:[],
+ G={b:board,cells:layout(board),turn:0,busy:false,lock:false,decks:{},done:[],rules:[],
   players:ps.map((n,i)=>({n,c:COLORS[i%COLORS.length],pos:0,fin:false}))};
  $('#btag').textContent=B[board].n.toUpperCase();$('#btag').style.background=B[board].bg;
- show('s-game');drawBoard();drawLegend();drawBar();requestAnimationFrame(drawScene);setDie(rnd(6)+1);hint();
+ show('s-game');drawRules();drawBoard();drawLegend();drawBar();requestAnimationFrame(drawScene);setDie(rnd(6)+1);hint();
 }
 function cellPos(i){const r=Math.floor(i/6),c=r%2?5-(i%6):i%6;return{row:8-r,col:c+1}}
 const ico=(t,cls='')=>`<svg${cls} viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${t}"/></svg>`;
@@ -390,28 +415,79 @@ async function moveBy(p,n){
 }
 function fill(s){
  const p=G.players[G.turn],o=G.players.filter(x=>x!==p);
- return s.replace(/\{j\}/g,p.n).replace(/\{p\}/g,()=>o.length?o[rnd(o.length)].n:p.n);
+ if(G.pick==null||G.pick.t!==G.turn)G.pick={t:G.turn,n:o.length?o[rnd(o.length)].n:p.n};
+ return s.replace(/\{j\}/g,p.n).replace(/\{p\}/g,G.pick.n);
 }
-function draw(t){
- const key=SPEC_TXT[t]?null:(B[G.b].deck[t]||t);
- if(!key)return SPEC_TXT[t];
+function deal(key){
  if(!G.decks[key]||!G.decks[key].length)G.decks[key]=shuffle(D[key]);
  return G.decks[key].pop();
 }
-let cardType=null;
+function draw(t){return SPEC_TXT[t]!=null?SPEC_TXT[t]:deal(t)}
+let cardType=null,tm=null;
+const IX={mimica:1,adivina:1,regla:1};
+const stopT=()=>{clearInterval(tm);tm=null};
+const txt=h=>{$('#ctext').innerHTML=h};
+const cx=h=>{$('#cx').innerHTML=h};
+function unlock(){G.lock=false;$('#ctap').textContent='Toca para continuar'}
 function openCard(t){
- cardType=t;const ty=T[t];
+ cardType=t;const ty=T[t];stopT();G.pick=null;
  $('#cfront').style.background=ty.c;$('#cfront').style.color=ty.dark?'#fff':'#2a0b1c';
  $('#ctype').textContent=ty.n.toUpperCase();$('#cicon').setAttribute('href','#i-'+t);$('#cfront').style.setProperty('--t',ty.c);
- $('#ctext').textContent=fill(draw(t));
  $('#clbl').textContent=ty.n;$('#card').style.setProperty('--cc',ty.c);
+ $('#cback').classList.toggle('ix',!!IX[t]);cx('');G.lock=!!IX[t];
+ if(IX[t])setupIX(t);else $('#ctext').textContent=fill(draw(t));
  $('#card').classList.remove('f');$('#ctap').textContent='Toca para girar la carta';
  $('#ovCard').classList.add('on');
 }
-$('#ovCard').onclick=async()=>{
+/* ---- minijuegos con pantalla propia ---- */
+let IXS={};
+function setupIX(t){
+ const j=esc(G.players[G.turn].n);
+ if(t==='regla'){
+  IXS={t};
+  txt(`Nueva regla: ${j} inventa una regla para toda la partida. Quien la rompa, bebe.`);
+  cx(`<input id="rin" maxlength="80" aria-label="Regla" value="${esc(fill(deal('regla')))}"><button class="alt" data-x="idea">Otra idea</button><button data-x="save">Guardar regla</button>`);
+  return;
+ }
+ let mode=t,secs=45,w,intro;
+ if(t==='adivina')mode=rnd(2)?'describe':'cancion';
+ w=deal(mode);
+ if(mode==='mimica')intro=`Mímica: ${j} representa sin hablar ni hacer ruidos. Los demás adivinan.`;
+ if(mode==='describe')intro=`Describe: ${j} explica la palabra sin decirla, sin gestos y sin decir por qué letra empieza.`;
+ if(mode==='cancion'){intro=`Tararea: ${j} tararea la canción (solo «na na na», sin letra). Los demás adivinan el título.`;secs=30}
+ IXS={t,mode,w,secs};
+ txt(`${intro}<small>${secs} segundos. Que solo mire ${j}.</small>`);
+ cx(`<button data-x="see">Ver ${mode==='cancion'?'canción':'palabra'}</button>`);
+}
+function ixResult(ok){
+ stopT();const j=esc(G.players[G.turn].n),w=esc(IXS.w);
+ txt(ok?`¡Acertado! Era <span class="word">${w}</span><small>${j} y quien lo adivinó reparten 1 trago cada uno.</small>`:`¡Se acabó! Era <span class="word">${w}</span><small>${j} bebe 2.</small>`);
+ cx('');unlock();
+}
+$('#cx').addEventListener('click',e=>{
+ e.stopPropagation();
+ const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+ if(x==='idea')$('#rin').value=fill(deal('regla'));
+ if(x==='save'){const v=$('#rin').value.trim();if(!v){toast('Escribe una regla');return}
+  G.rules.push(v);drawRules();txt(`Regla en juego:<span class="word" style="font-size:clamp(22px,6vw,28px)">${esc(v)}</span><small>La veréis arriba del tablero. Tócala para quitarla.</small>`);cx('');unlock()}
+ if(x==='see'){txt(`<span class="word">${esc(IXS.w)}</span><small>Cuando estés listo, empieza el cronómetro.</small>`);cx(`<button data-x="go">¡Empezar!</button>`)}
+ if(x==='go'){let left=IXS.secs;
+  const tick=()=>{txt(`<span class="clock${left<=10?' low':''}">${left}</span><small>${IXS.mode==='cancion'?'¡A tararear!':IXS.mode==='mimica'?'¡Sin hablar!':'¡A describir!'}</small>`);if(left--<=0)ixResult(false)};
+  tick();tm=setInterval(tick,1000);
+  cx(`<button class="ok" data-x="win">¡Acertado!</button><button class="ko" data-x="lose">Nos rendimos</button>`)}
+ if(x==='win')ixResult(true);
+ if(x==='lose')ixResult(false);
+});
+function drawRules(){
+ $('#rules').innerHTML=(G?G.rules:[]).map((r,i)=>`<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-regla"/></svg><em>${esc(r)}</em><button data-r="${i}" aria-label="Quitar regla">×</button></span>`).join('');
+}
+$('#rules').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;G.rules.splice(+b.dataset.r,1);drawRules();toast('Regla eliminada')});
+$('#ovCard').onclick=async e=>{
+ if(e.target.closest('.cx'))return;
  const c=$('#card');
- if(!c.classList.contains('f')){c.classList.add('f');$('#ctap').textContent='Toca para continuar';return}
- $('#ovCard').classList.remove('on');
+ if(!c.classList.contains('f')){c.classList.add('f');$('#ctap').textContent=G.lock?'Usa los botones de la carta':'Toca para continuar';return}
+ if(G.lock)return;
+ stopT();$('#ovCard').classList.remove('on');
  const p=G.players[G.turn];
  if(cardType==='tobogan')await moveBy(p,-3);
  if(cardType==='corriente'){await moveBy(p,3);if(p.pos===END){finish(p);return}}
@@ -455,7 +531,7 @@ $('#back').onclick=()=>sheet(`<h2>¿Salir de la partida?</h2><p>Se perderá el p
 /* ---------------- util ---------------- */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-document.addEventListener('keydown',e=>{if(e.key===' '&&$('#s-game').classList.contains('on')){e.preventDefault();if($('#ovCard').classList.contains('on'))$('#ovCard').click();else if(!$('#ovSheet').classList.contains('on'))$('#die').click()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' '&&$('#s-game').classList.contains('on')){e.preventDefault();if($('#ovCard').classList.contains('on'))$('#ovCard').click();else if(!$('#ovSheet').classList.contains('on'))$('#die').click()}});
 
 drawPlayers();drawBoards();
 try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
