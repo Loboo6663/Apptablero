@@ -269,7 +269,7 @@ background:radial-gradient(60% 45% at 50% 55%,#5a1a3a,#2a0b1c 75%)}
   <p class="note" id="bnote"></p>
  </div>
  <button class="go" id="start">¡A JUGAR!</button>
- <p class="legal">Solo para mayores de edad. Bebe con cabeza: un trago de agua también cuenta. Nadie está obligado a nada.<br>Versión 7</p>
+ <p class="legal">Solo para mayores de edad. Bebe con cabeza: un trago de agua también cuenta. Nadie está obligado a nada.<br>Versión 8</p>
 </div></section>
 
 <!-- ===================== JUEGO ===================== -->
@@ -323,7 +323,7 @@ const T={
  reto:{n:'Reto',c:'var(--reto)',d:'Haz el reto. Si no lo haces, bebes 2.'},
  evento:{n:'Evento',c:'var(--evento)',dark:1,d:'Minijuego para todos. Los que pierden, beben.'},
  cultura:{n:'Cultura',c:'var(--cultura)',dark:1,d:'Pregunta de cultura general con 4 opciones. Si fallas, bebes 3.'},
- mimica:{n:'Mímica',c:'var(--mimica)',d:'Representa una palabra sin hablar. 45 segundos para que la adivinen.'},
+ mimica:{n:'Mímica',c:'var(--mimica)',d:'Representa una palabra sin hablar. 1 minuto para que la adivinen.'},
  adivina:{n:'Adivina',c:'var(--adivina)',dark:1,d:'Describe una palabra sin decirla o tararea una canción.'},
  duelo:{n:'Duelo',c:'var(--duelo)',dark:1,d:'Tú contra otro jugador. Quien pierda, bebe 2.'},
  tobogan:{n:'Tobogán',s:'Atrás 3',c:'var(--especial)',d:'Te resbalas: retrocedes 3 y bebes 1.'},
@@ -618,7 +618,7 @@ function setupIX(t){
   cx(`<input id="rin" maxlength="80" aria-label="Regla" value="${esc(fill(deal('regla')))}"><button class="alt" data-x="idea">Otra idea</button><button data-x="save">Guardar regla</button>`);
   return;
  }
- let mode=t,secs=45,w,intro;
+ let mode=t,secs=t==='mimica'?60:45,w,intro;
  if(t==='adivina')mode=rnd(2)?'describe':'cancion';
  w=deal(mode);
  if(mode==='mimica')intro=`Mímica: ${j} representa sin hablar ni hacer ruidos. Los demás adivinan.`;
@@ -641,9 +641,9 @@ $('#cx').addEventListener('click',e=>{
   G.rules.push(v);drawRules();txt(`Regla en juego:<span class="word" style="font-size:clamp(22px,6vw,28px)">${esc(v)}</span><small>La veréis arriba del tablero. Tócala para quitarla.</small>`);cx('');unlock()}
  if(x==='see'){txt(`<span class="word">${esc(IXS.w)}</span><small>Cuando estés listo, empieza el cronómetro.</small>`);cx(`<button data-x="go">¡Empezar!</button>`)}
  if(x==='go'){let left=IXS.secs;
-  const tick=()=>{txt(`<span class="clock${left<=10?' low':''}">${left}</span><small>${IXS.mode==='cancion'?'¡A tararear!':IXS.mode==='mimica'?'¡Sin hablar!':'¡A describir!'}</small>`);if(left--<=0)ixResult(false)};
+  const tick=()=>{txt(`<span class="clock${left<=10?' low':''}">${left}</span><small>${IXS.mode==='cancion'?'¡A tararear!':IXS.mode==='mimica'?'¡Sin hablar!':'¡A describir!'}</small>`);if(left--<=0){if(IXS.mode==='mimica'){stopT();txt(`<span class="clock low">¡Tiempo!</span><small>¿Lo han adivinado?</small>`);cx(`<button class="ok" data-x="win">¡Han acertado!</button><button class="ko" data-x="lose">Han fallado</button>`)}else ixResult(false)}};
   tick();tm=setInterval(tick,1000);
-  cx(`<button class="ok" data-x="win">¡Acertado!</button><button class="ko" data-x="lose">Nos rendimos</button>`)}
+  cx(`<button class="ok" data-x="win">¡Han acertado!</button><button class="ko" data-x="lose">${IXS.mode==='mimica'?'Han fallado':'Nos rendimos'}</button>`)}
  if(x==='opt'){
   const pick=IXS.opts[+b.dataset.o],good=pick===IXS.ok,j=esc(G.players[G.turn].n);
   $('#cx').querySelectorAll('button').forEach(el=>{const o=IXS.opts[+el.dataset.o];el.disabled=true;el.className=o===IXS.ok?'ok':el===b?'ko':'dim'});
