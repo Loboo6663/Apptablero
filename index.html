@@ -182,6 +182,29 @@ background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc
 .win svg{width:200px;height:auto}
 .win h2{font-size:42px;color:var(--lime);justify-content:center}
 .btn2{height:52px;border-radius:16px;background:var(--bg3);font-weight:900;padding:0 18px;margin-top:10px;width:100%}
+/* ---------- dedos al centro ---------- */
+#touch{position:fixed;inset:0;z-index:5;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+background:radial-gradient(60% 45% at 50% 55%,#5a1a3a,#2a0b1c 75%)}
+.phead{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 14px 0;display:grid;grid-template-columns:48px 1fr 72px;gap:8px;align-items:start;text-align:center;z-index:3}
+.phead h2{font-size:clamp(26px,7.5vw,34px);color:var(--lime)}
+.phead p{margin:6px 0 0;color:var(--mut);font-weight:800}
+.skip{height:44px;border-radius:999px;background:var(--bg3);font-weight:900;font-size:14px}
+.bigcount{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font:400 clamp(40px,12vw,56px) "Lilita One";color:#ffffff30;pointer-events:none}
+.bgchupi{position:absolute;left:50%;top:54%;width:min(58vw,250px);transform:translate(-50%,-50%);opacity:.13;pointer-events:none}
+.finger{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 8px #ffffff22,0 10px 30px #0008;display:grid;place-items:center;pointer-events:none;animation:pop .25s ease-out}
+.finger.arm{animation:pulse .45s ease-in-out infinite alternate}
+.finger.won{background:var(--fc);box-shadow:0 0 0 10px color-mix(in srgb,var(--fc) 40%,transparent),0 0 40px var(--fc);animation:pop .4s ease-out}
+.finger b{font:400 46px/1 "Lilita One";color:#2a0b1c;text-shadow:0 2px 0 #fff8}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes pulse{to{transform:scale(1.14);box-shadow:0 0 0 16px #d9f24a55,0 10px 30px #0008}}
+.assign{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--bg2);border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px #000a;transform:translateY(105%);transition:transform .35s}
+.assign.on{transform:none}
+.assign h3{display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px;margin-bottom:6px}
+.assign h3 .dot{width:42px;height:42px;font-size:20px}
+.assign p{text-align:center;color:var(--mut);margin:0 0 12px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.names button{min-height:52px;border-radius:14px;background:var(--bg3);font-weight:900;font-size:17px;padding:4px 8px}
+.undo{display:block;margin:12px auto 0;min-height:44px;padding:0 16px;color:var(--mut);font-weight:800;text-decoration:underline}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-200%);visibility:hidden;z-index:30;background:var(--lime);color:#2a0b1c;font-weight:900;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px #0007;transition:transform .3s;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 @media(max-width:380px){.leg{grid-template-columns:1fr}.die{width:84px;height:84px}}
@@ -262,6 +285,16 @@ background:radial-gradient(circle at 35% 30%,#ffffffaa 0 12%,#fff0 40%),var(--pc
  <div class="dock"><button class="die" id="die" aria-label="Tirar el dado"></button></div>
  <p class="hint" id="hint"></p>
  <div class="legend" id="legend"></div>
+</div></section>
+
+<!-- dedos al centro -->
+<section id="s-pick" class="screen"><div id="touch">
+ <div class="phead"><button class="rnd" id="pback" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div><h2>¡Dedos al centro!</h2><p id="pmsg"></p></div><button class="skip" id="pskip">Saltar</button></div>
+ <svg class="bgchupi" viewBox="0 0 240 230" aria-hidden="true"><use href="#chupi"/></svg>
+ <div class="bigcount" id="pcount"></div>
+ <div id="fingers"></div>
+ <div class="assign" id="assign"></div>
 </div></section>
 
 <!-- carta -->
@@ -371,8 +404,66 @@ function layout(bk){
 function startGame(){
  let ps=names.map(n=>n.trim()).map((n,i)=>n||'Jugador '+(i+1));
  if(ps.length<2){toast('Hacen falta al menos 2 jugadores');return}
+ openPick(ps);
+}
+/* ---- dedos al centro: color y orden al azar ---- */
+let P=null;
+function openPick(ps){
+ if(P)clearTimeout(P.timer);
+ P={names:ps,N:ps.length,phase:'wait',pts:new Map(),timer:null};
+ $('#fingers').innerHTML='';$('#assign').classList.remove('on');$('#assign').innerHTML='';
+ show('s-pick');pickUpdate();
+}
+function pickUpdate(){
+ const n=P.pts.size,N=P.N;
+ if(P.phase==='wait'||P.phase==='arm'){
+  $('#pcount').textContent=`${n}/${N}`;
+  $('#pmsg').textContent=n<N?`Cada jugador pone un dedo en la pantalla y no lo mueve. Faltan ${N-n}.`:n>N?`Sobran ${n-N} dedos: sois ${N} jugadores.`:'¡Quietos! Chupi está eligiendo...';
+ }
+ if(n===N&&P.phase==='wait'){P.phase='arm';P.pts.forEach(f=>f.el.classList.add('arm'));P.timer=setTimeout(pickReveal,2300)}
+ else if(n!==N&&P.phase==='arm'){P.phase='wait';clearTimeout(P.timer);P.pts.forEach(f=>f.el.classList.remove('arm'))}
+}
+function pickReveal(){
+ P.phase='reveal';
+ const cols=shuffle(COLORS).slice(0,P.N),ord=shuffle([...Array(P.N).keys()]);P.slots=[];
+ [...P.pts.values()].forEach((f,i)=>{const o=ord[i],c=cols[i];P.slots[o]={c};f.el.classList.remove('arm');f.el.classList.add('won');f.el.style.setProperty('--fc',c);f.el.innerHTML=`<b>${o+1}º</b>`});
+ try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
+ $('#pcount').textContent='';$('#pmsg').textContent='¡Ya está! Recordad vuestro número y vuestro color.';
+ P.timer=setTimeout(()=>{P.phase='assign';P.k=0;P.left=[...P.names];P.res=[];renderAssign()},1600);
+}
+function renderAssign(){
+ if(P.k===P.N-1){P.res.push({n:P.left[0],c:P.slots[P.k].c});realStart(P.res);return}
+ const sl=P.slots[P.k];
+ $('#assign').innerHTML=`<h3><span class="dot" style="background:${sl.c}">${P.k+1}</span>¿Quién tiene el ${P.k+1}º?</h3><p>Tocad el nombre de quien tenía este número y este color.</p>
+ <div class="names">${P.left.map((n,i)=>`<button data-n="${i}">${esc(n)}</button>`).join('')}</div>${P.k?'<button class="undo" data-u="1">Deshacer</button>':''}`;
+ $('#assign').classList.add('on');
+}
+$('#assign').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!P||P.phase!=='assign')return;
+ if(b.dataset.u){const r=P.res.pop();P.left.push(r.n);P.k--;renderAssign();return}
+ const i=+b.dataset.n;P.res.push({n:P.left[i],c:P.slots[P.k].c});P.left.splice(i,1);P.k++;renderAssign();
+});
+const tz=$('#touch');
+const skipT=e=>e.target.closest('button,.assign');
+tz.addEventListener('pointerdown',e=>{
+ if(!P||skipT(e)||(P.phase!=='wait'&&P.phase!=='arm')||P.pts.size>=10)return;
+ e.preventDefault();
+ const el=document.createElement('div');el.className='finger';el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';
+ $('#fingers').appendChild(el);P.pts.set(e.pointerId,{el});
+ try{tz.setPointerCapture(e.pointerId)}catch(_){}
+ pickUpdate();
+});
+tz.addEventListener('pointermove',e=>{const f=P&&P.pts.get(e.pointerId);if(f){f.el.style.left=e.clientX+'px';f.el.style.top=e.clientY+'px'}});
+const lift=e=>{if(!P)return;const f=P.pts.get(e.pointerId);if(!f||(P.phase!=='wait'&&P.phase!=='arm'))return;f.el.remove();P.pts.delete(e.pointerId);pickUpdate()};
+tz.addEventListener('pointerup',lift);tz.addEventListener('pointercancel',lift);
+tz.addEventListener('touchstart',e=>{if(!e.target.closest('button,.assign'))e.preventDefault()},{passive:false});
+tz.addEventListener('contextmenu',e=>e.preventDefault());
+$('#pback').onclick=()=>{clearTimeout(P.timer);P=null;show('s-home')};
+$('#pskip').onclick=()=>{const cols=shuffle(COLORS);clearTimeout(P.timer);realStart(shuffle(P.names).map((n,i)=>({n,c:cols[i]})))};
+function realStart(list){
+ if(P){clearTimeout(P.timer);P=null}
  G={b:board,path:buildPath(B[board].path),cells:layout(board),turn:0,busy:false,lock:false,decks:{},done:[],rules:[],
-  players:ps.map((n,i)=>({n,c:COLORS[i%COLORS.length],pos:0,fin:false}))};
+  players:list.map(p=>({n:p.n,c:p.c,pos:0,fin:false}))};
  $('#btag').textContent=B[board].n.toUpperCase();$('#btag').style.background=B[board].bg;
  $('#board').className='board th-'+B[board].th;$('#die').disabled=false;stopT();$('#ovCard').classList.remove('on');show('s-game');drawRules();drawBoard();drawLegend();drawBar();requestAnimationFrame(drawScene);setDie(rnd(6)+1);hint();
 }
