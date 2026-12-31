@@ -269,7 +269,7 @@ background:radial-gradient(60% 45% at 50% 55%,#5a1a3a,#2a0b1c 75%)}
   <p class="note" id="bnote"></p>
  </div>
  <button class="go" id="start">¡A JUGAR!</button>
- <p class="legal">Solo para mayores de edad. Bebe con cabeza: un trago de agua también cuenta. Nadie está obligado a nada.</p>
+ <p class="legal">Solo para mayores de edad. Bebe con cabeza: un trago de agua también cuenta. Nadie está obligado a nada.<br>Versión 7</p>
 </div></section>
 
 <!-- ===================== JUEGO ===================== -->
@@ -710,7 +710,11 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' '&&$('#s-game').classList.contains('on')){e.preventDefault();if($('#ovCard').classList.contains('on'))$('#ovCard').click();else if(!$('#ovSheet').classList.contains('on'))$('#die').click()}});
 
 drawPlayers();drawBoards();
-try{if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker'in navigator&&location.protocol==='https:'){
+ const had=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&!G){reloaded=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
+}}catch(e){}
 }
 </script>
 </body>
